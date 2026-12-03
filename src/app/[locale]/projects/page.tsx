@@ -5,6 +5,9 @@ import { ScrollSection } from '@/components/MotionPrimitives';
 import { ProjectsExplorer } from '@/components/ProjectsExplorer';
 import { readPageLocale, type LocalePageProps } from '@/i18n/page-locale';
 import { getProjectContent } from '@/lib/project-content';
+import { pageMetadata } from '@/lib/seo';
+
+export const generateMetadata = pageMetadata('projects');
 
 export default async function ProjectsPage({ params }: LocalePageProps) {
   const locale = await readPageLocale(params);

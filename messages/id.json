@@ -88,8 +88,8 @@
   "resume": {
     "downloads": "Unduh CV",
     "downloadId": "Unduh CV ID (PDF sementara)",
-    "downloadEn": "Unduh CV EN (PDF sementara)",
-    "placeholder": "TODO(Habib) — Ganti PDF sementara dengan CV final ID dan EN."
+    "downloadEn": "Unduh CV Inggris (PDF)",
+    "placeholder": "TODO(Habib) — Tambahkan CV final bahasa Indonesia."
   },
   "contact": {
     "formTitle": "Tulis pesan",
@@ -98,8 +98,7 @@
     "email": "Email",
     "topic": "Topik",
     "message": "Pesan",
-    "submit": "Periksa pesan",
-    "validated": "Semua kolom valid. Pengiriman pesan akan tersedia di fase berikutnya.",
+    "submit": "Kirim pesan",
     "channels": "Kontak langsung",
     "emailTodo": "TODO(Habib) — Konfirmasi alamat email publik.",
     "responseTodo": "TODO(Habib) — Konfirmasi perkiraan waktu respons.",
@@ -108,6 +107,14 @@
       "email": "Masukkan alamat email yang valid.",
       "topic": "Masukkan topik pesan.",
       "message": "Masukkan isi pesan."
+    },
+    "status": {
+      "sending": "Mengirim pesan…",
+      "sent": "Pesan berhasil dikirim.",
+      "invalid": "Periksa kembali isian yang ditandai.",
+      "unavailable": "Form kontak belum tersedia. Gunakan salah satu kanal kontak langsung yang tercantum.",
+      "rateLimited": "Terlalu banyak percobaan. Coba lagi dalam beberapa menit.",
+      "failed": "Pesan belum terkirim. Coba lagi atau gunakan kanal kontak langsung."
     }
   },
   "footer": {
@@ -186,5 +193,28 @@
         "detail": "Fakultas Ilmu Komputer"
       }
     }
+  },
+  "seo": {
+    "home": {
+      "title": "Muhammad Habib — Data, Desain, dan Web",
+      "description": "Portofolio Muhammad Habib, mahasiswa Sistem Informasi Universitas Brawijaya dengan fokus pada analisis data, desain UI/UX, dan pengembangan web."
+    },
+    "about": {
+      "title": "Tentang",
+      "description": "Kenali pendidikan, pengalaman, keahlian, dan sertifikasi Muhammad Habib."
+    },
+    "projects": {
+      "title": "Proyek",
+      "description": "Jelajahi proyek Muhammad Habib menurut kategori analisis data, UI/UX, atau pengembangan web."
+    },
+    "resume": {
+      "title": "Riwayat Pendidikan dan Pengalaman",
+      "description": "Lihat riwayat pendidikan dan pengalaman Muhammad Habib serta unduh CV yang tersedia."
+    },
+    "contact": {
+      "title": "Kontak",
+      "description": "Hubungi Muhammad Habib melalui form kontak, LinkedIn, atau GitHub."
+    },
+    "imageAlt": "Muhammad Habib — Data Analyst, UI/UX Designer, Web Developer"
   }
 }

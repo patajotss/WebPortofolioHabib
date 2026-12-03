@@ -8,7 +8,10 @@ import { SkillGroups } from '@/components/SkillList';
 import { Timeline } from '@/components/Timeline';
 import { readPageLocale, type LocalePageProps } from '@/i18n/page-locale';
 import { getJourney, getRoleSummaries } from '@/lib/profile-content';
+import { pageMetadata } from '@/lib/seo';
 import { httpsUrl } from '@/lib/urls';
+
+export const generateMetadata = pageMetadata('about');
 
 export default async function AboutPage({ params }: LocalePageProps) {
   const locale = await readPageLocale(params);

@@ -6,7 +6,7 @@ import { routing } from '@/i18n/routing';
 const handleLocaleRouting = createMiddleware(routing);
 
 export default function proxy(request: NextRequest) {
-  // The URL and the saved choice take precedence. First-time visitors get Indonesian.
+  // The URL and the saved choice take precedence over the browser preference.
   const headers = new Headers(request.headers);
   headers.delete('accept-language');
   return handleLocaleRouting(new NextRequest(request, { headers }));

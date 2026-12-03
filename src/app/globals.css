@@ -800,6 +800,17 @@ h3 {
   cursor: pointer;
 }
 
+.form-actions button:disabled {
+  opacity: 0.75;
+  cursor: default;
+}
+
+.form-status[data-state='invalid'],
+.form-status[data-state='send_failed'],
+.form-status[data-state='rate_limited'] {
+  color: var(--error);
+}
+
 .form-status:empty {
   height: 0;
 }

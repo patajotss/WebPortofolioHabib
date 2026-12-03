@@ -88,8 +88,8 @@
   "resume": {
     "downloads": "Download CV",
     "downloadId": "Download ID CV (temporary PDF)",
-    "downloadEn": "Download EN CV (temporary PDF)",
-    "placeholder": "TODO(Habib) — Replace the temporary PDFs with the final Indonesian and English CVs."
+    "downloadEn": "Download English CV (PDF)",
+    "placeholder": "TODO(Habib) — Add the final Indonesian CV."
   },
   "contact": {
     "formTitle": "Write a message",
@@ -98,8 +98,7 @@
     "email": "Email",
     "topic": "Topic",
     "message": "Message",
-    "submit": "Check message",
-    "validated": "All fields are valid. Message delivery will be available in the next phase.",
+    "submit": "Send message",
     "channels": "Direct contact",
     "emailTodo": "TODO(Habib) — Confirm a public email address.",
     "responseTodo": "TODO(Habib) — Confirm the expected response time.",
@@ -108,6 +107,14 @@
       "email": "Enter a valid email address.",
       "topic": "Enter a message topic.",
       "message": "Enter your message."
+    },
+    "status": {
+      "sending": "Sending your message…",
+      "sent": "Your message was sent.",
+      "invalid": "Check the highlighted fields and try again.",
+      "unavailable": "The contact form is currently unavailable. Please use one of the direct contact channels listed here.",
+      "rateLimited": "Too many attempts. Try again in a few minutes.",
+      "failed": "Your message could not be sent. Please try again or use a direct contact channel."
     }
   },
   "footer": {
@@ -186,5 +193,28 @@
         "detail": "Faculty of Computer Science"
       }
     }
+  },
+  "seo": {
+    "home": {
+      "title": "Muhammad Habib — Data, Design, and Web",
+      "description": "The portfolio of Muhammad Habib, a Brawijaya University Information Systems student focused on data analysis, UI/UX design, and web development."
+    },
+    "about": {
+      "title": "About",
+      "description": "Learn about Muhammad Habib’s education, experience, skills, and certifications."
+    },
+    "projects": {
+      "title": "Projects",
+      "description": "Explore Muhammad Habib’s projects in data analysis, UI/UX design, and web development."
+    },
+    "resume": {
+      "title": "Resume",
+      "description": "View Muhammad Habib’s education and experience and download the available CV."
+    },
+    "contact": {
+      "title": "Contact",
+      "description": "Get in touch with Muhammad Habib through the contact form, LinkedIn, or GitHub."
+    },
+    "imageAlt": "Muhammad Habib — Data Analyst, UI/UX Designer, Web Developer"
   }
 }

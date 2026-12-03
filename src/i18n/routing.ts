@@ -1,9 +1,10 @@
 import { defineRouting } from 'next-intl/routing';
 
 export const routing = defineRouting({
-  locales: ['id', 'en'],
-  defaultLocale: 'id',
+  locales: ['en', 'id'],
+  defaultLocale: 'en',
   localePrefix: 'always',
+  alternateLinks: false,
   localeCookie: { maxAge: 60 * 60 * 24 * 365 },
 });
 

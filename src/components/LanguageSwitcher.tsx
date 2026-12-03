@@ -2,6 +2,7 @@
 
 import { Link, usePathname } from '@/i18n/navigation';
 import { routing, type Locale } from '@/i18n/routing';
+import { trackEvent } from '@/lib/analytics';
 
 export function LanguageSwitcher({
   current,
@@ -36,6 +37,12 @@ export function LanguageSwitcher({
             hrefLang={locale}
             lang={locale}
             aria-label={names[locale]}
+            onClick={() =>
+              trackEvent({
+                name: 'language_switch',
+                properties: { from: current, to: locale },
+              })
+            }
           >
             {locale.toUpperCase()}
           </Link>

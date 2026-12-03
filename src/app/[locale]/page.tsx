@@ -8,6 +8,9 @@ import { Link } from '@/i18n/navigation';
 import { readPageLocale, type LocalePageProps } from '@/i18n/page-locale';
 import { getRoleSummaries } from '@/lib/profile-content';
 import { getProjectContent } from '@/lib/project-content';
+import { pageMetadata } from '@/lib/seo';
+
+export const generateMetadata = pageMetadata('home');
 
 export default async function HomePage({ params }: LocalePageProps) {
   const locale = await readPageLocale(params);

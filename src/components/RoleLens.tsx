@@ -3,6 +3,7 @@
 import { useState } from 'react';
 
 import { Link } from '@/i18n/navigation';
+import { trackEvent } from '@/lib/analytics';
 import type {
   ProjectCardData,
   ProjectCardLabels,
@@ -51,7 +52,10 @@ export function RoleLens({
               label: role.shortLabel,
             }))}
             selected={category}
-            onSelect={selectCategory}
+            onSelect={(role) => {
+              selectCategory(role);
+              trackEvent({ name: 'role_lens_select', properties: { role } });
+            }}
           />
         </div>
         <div className="lens-summary">

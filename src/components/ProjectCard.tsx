@@ -3,6 +3,7 @@ import type { ProjectCardData, ProjectCardLabels } from '@/lib/projects';
 import { MediaBlock } from './MediaBlock';
 import { PressableCard } from './MotionPrimitives';
 import { SkillList } from './SkillList';
+import { TrackedLink } from './TrackedLink';
 
 export function ProjectCard({
   project,
@@ -47,7 +48,15 @@ export function ProjectCard({
             <ul>
               {project.links.map(({ href, label }) => (
                 <li key={label}>
-                  <a href={href}>{label}</a>
+                  <TrackedLink
+                    href={href}
+                    event={{
+                      name: 'project_card_click',
+                      properties: { project: project.title },
+                    }}
+                  >
+                    {label}
+                  </TrackedLink>
                 </li>
               ))}
             </ul>

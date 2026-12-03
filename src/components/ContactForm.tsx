@@ -8,9 +8,18 @@ import {
   type FormEvent,
 } from 'react';
 
-const fields = ['name', 'email', 'topic', 'message'] as const;
-type Field = (typeof fields)[number];
-type FieldErrors = Partial<Record<Field, string>>;
+import type { Locale } from '@/i18n/routing';
+import { trackEvent } from '@/lib/analytics';
+import {
+  contactFields,
+  contactLimits,
+  type ContactErrorCode,
+  type ContactField,
+  type ContactResponse,
+} from '@/lib/contact-contract';
+
+type FieldErrors = Partial<Record<ContactField, string>>;
+type FormStatus = 'idle' | 'sending' | 'sent' | ContactErrorCode;
 
 const subscribeToHydration = () => () => {};
 const clientReady = () => true;
@@ -18,27 +27,33 @@ const serverReady = () => false;
 
 export function ContactForm({
   labels,
+  locale,
+  available,
 }: {
+  locale: Locale;
+  available: boolean;
   labels: {
     title: string;
     required: string;
-    fields: Record<Field, string>;
-    errors: Record<Field, string>;
+    fields: Record<ContactField, string>;
+    errors: Record<ContactField, string>;
     submit: string;
-    validated: string;
+    status: Record<Exclude<FormStatus, 'idle'>, string>;
   };
 }) {
   const formRef = useRef<HTMLFormElement>(null);
+  const pending = useRef(false);
   const ready = useSyncExternalStore(
     subscribeToHydration,
     clientReady,
     serverReady,
   );
   const [errors, setErrors] = useState<FieldErrors>({});
-  const [validated, setValidated] = useState(false);
+  const [status, setStatus] = useState<FormStatus>('idle');
+  const shownStatus = available ? status : 'unavailable';
 
   useEffect(() => {
-    const firstInvalid = fields.find((field) => errors[field]);
+    const firstInvalid = contactFields.find((field) => errors[field]);
     if (firstInvalid) {
       formRef.current
         ?.querySelector<HTMLElement>(`[name="${firstInvalid}"]`)
@@ -46,12 +61,13 @@ export function ContactForm({
     }
   }, [errors]);
 
-  function checkMessage(event: FormEvent<HTMLFormElement>) {
+  async function submitMessage(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (!available || pending.current) return;
     const form = event.currentTarget;
     const nextErrors: FieldErrors = {};
 
-    for (const field of fields) {
+    for (const field of contactFields) {
       const control = form.elements.namedItem(field);
       if (
         control instanceof HTMLInputElement ||
@@ -63,7 +79,43 @@ export function ContactForm({
     }
 
     setErrors(nextErrors);
-    setValidated(!Object.keys(nextErrors).length);
+    if (Object.keys(nextErrors).length) {
+      setStatus('invalid');
+      return;
+    }
+
+    pending.current = true;
+    setStatus('sending');
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      });
+      const result: ContactResponse = await response.json();
+      if (!result.ok) {
+        if (result.fields?.length) {
+          setErrors(
+            Object.fromEntries(
+              result.fields.map((field) => [field, labels.errors[field]]),
+            ),
+          );
+        }
+        setStatus(result.code);
+        return;
+      }
+      if (!response.ok) throw new Error('Contact submission failed');
+      form.reset();
+      setStatus('sent');
+      trackEvent({
+        name: 'contact_form_submit',
+        properties: { language: locale },
+      });
+    } catch {
+      setStatus('send_failed');
+    } finally {
+      pending.current = false;
+    }
   }
 
   return (
@@ -77,19 +129,28 @@ export function ContactForm({
         method="post"
         className="contact-form"
         aria-describedby="contact-required"
-        onSubmit={checkMessage}
+        onSubmit={submitMessage}
         onChange={() => {
-          if (validated) setValidated(false);
+          if (status !== 'sending') setStatus('idle');
         }}
         noValidate
       >
-        {fields.map((field) => {
+        <input
+          hidden
+          type="text"
+          name="website"
+          tabIndex={-1}
+          autoComplete="off"
+        />
+        {contactFields.map((field) => {
           const id = `contact-${field}`;
           const error = errors[field];
           const controlProps = {
             id,
             name: field,
             required: true,
+            maxLength: contactLimits[field],
+            readOnly: status === 'sending',
             'aria-invalid': error ? true : undefined,
             'aria-describedby': error ? `${id}-error` : undefined,
           };
@@ -120,12 +181,18 @@ export function ContactForm({
           <button
             className="action action-primary"
             type="submit"
-            disabled={!ready}
+            disabled={!ready || !available || status === 'sending'}
+            aria-describedby="contact-status"
           >
-            {labels.submit}
+            {status === 'sending' ? labels.status.sending : labels.submit}
           </button>
-          <p className="form-status" role="status">
-            {validated ? labels.validated : null}
+          <p
+            id="contact-status"
+            className="form-status"
+            role="status"
+            data-state={shownStatus}
+          >
+            {shownStatus !== 'idle' ? labels.status[shownStatus] : null}
           </p>
         </div>
       </form>

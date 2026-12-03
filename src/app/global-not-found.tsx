@@ -1,8 +1,18 @@
+import type { Metadata } from 'next';
 import { getLocale, getTranslations } from 'next-intl/server';
 
 import { Link } from '@/i18n/navigation';
 
 import { SiteLayout } from './site-layout';
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations();
+  return {
+    title: `${t('notFound.title')} | ${t('site.name')}`,
+    description: t('notFound.description'),
+    robots: { index: false, follow: false },
+  };
+}
 
 export default async function GlobalNotFound() {
   const locale = await getLocale();

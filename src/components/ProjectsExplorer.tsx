@@ -2,6 +2,8 @@
 
 import { useState } from 'react';
 
+import { trackEvent } from '@/lib/analytics';
+
 import type {
   ProjectCardData,
   ProjectCardLabels,
@@ -37,7 +39,10 @@ export function ProjectsExplorer({
           label={labels.filter}
           options={options}
           selected={category}
-          onSelect={setCategory}
+          onSelect={(category) => {
+            setCategory(category);
+            trackEvent({ name: 'filter_used', properties: { category } });
+          }}
         />
         <p role="status" className="filter-count">
           {resultCounts[category]}
