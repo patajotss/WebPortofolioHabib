@@ -1,5 +1,7 @@
 {
   "site": {
+    "name": "Muhammad Habib",
+    "nickname": "Habib",
     "description": "Portfolio of Muhammad Habib, an Information Systems student at Brawijaya University."
   },
   "navigation": {
@@ -13,7 +15,9 @@
     "contact": "Contact"
   },
   "language": {
-    "label": "Language"
+    "label": "Language",
+    "id": "Bahasa Indonesia",
+    "en": "English"
   },
   "theme": {
     "light": "Light theme"
@@ -24,28 +28,163 @@
     "web": "Web Developer"
   },
   "home": {
-    "projects": "View projects",
-    "contact": "Contact me"
+    "projects": "View Projects",
+    "contact": "Contact Me",
+    "lenses": "Explore by role",
+    "lensLegend": "Choose a role",
+    "skills": "Skills at a glance",
+    "featured": "Featured projects",
+    "emptyFeatured": "There are no featured projects to show yet.",
+    "allProjects": "View all projects",
+    "closingTitle": "Let’s connect",
+    "roleStatus": "Highlighting {role}"
   },
   "about": {
     "education": "Information Systems student at the Faculty of Computer Science, Brawijaya University.",
-    "placeholder": "TODO(Habib) — Add a bio and profile photo."
+    "bio": "TODO(Habib) — Add a short story and work values.",
+    "photo": "TODO(Habib) — Add a professional profile photo.",
+    "photoAlt": "Muhammad Habib’s profile photo",
+    "certifications": "Certifications",
+    "verification": "Verify certification",
+    "credential": "Artificial Intelligence Fundamentals",
+    "issuer": "IBM SkillsBuild",
+    "credentialDetails": "Certification details from IBM",
+    "verificationTodo": "TODO(Habib) — Add the personal badge verification link."
   },
   "projects": {
-    "placeholder": "TODO(Habib) — Confirm which projects to feature."
+    "filter": "Filter projects by category",
+    "empty": "There are no projects in this category yet.",
+    "results": "{count, plural, one {# project} other {# projects}}",
+    "role": "Habib’s role",
+    "highlighted": "Highlighted",
+    "thumbnail": "TODO(Habib) — Add a project thumbnail.",
+    "projectRole": "TODO(Habib) — Confirm the role and contribution credits.",
+    "summary": "TODO(Habib) — Describe the problem and approach in 1–2 sentences.",
+    "tags": "TODO(Habib) — Add technology tags.",
+    "links": "TODO(Habib) — Add project links approved for publication.",
+    "confirm": "TODO(Habib) — Confirm the featured projects and publication permissions.",
+    "linkLabel": {
+      "github": "GitHub",
+      "live": "Live demo",
+      "figma": "Figma",
+      "dashboard": "Dashboard",
+      "report": "Report"
+    },
+    "entry": {
+      "dataOne": {
+        "title": "TODO(Habib) — Data project title"
+      },
+      "designOne": {
+        "title": "TODO(Habib) — UI/UX project title"
+      },
+      "webOne": {
+        "title": "TODO(Habib) — Web project title"
+      },
+      "dataTwo": {
+        "title": "TODO(Habib) — Additional data project title"
+      }
+    }
   },
   "resume": {
-    "placeholder": "TODO(Habib) — Add the timeline and Indonesian and English CV PDFs."
+    "downloads": "Download CV",
+    "downloadId": "Download ID CV (temporary PDF)",
+    "downloadEn": "Download EN CV (temporary PDF)",
+    "placeholder": "TODO(Habib) — Replace the temporary PDFs with the final Indonesian and English CVs."
   },
   "contact": {
-    "placeholder": "TODO(Habib) — Confirm a public email address and response time."
+    "formTitle": "Write a message",
+    "required": "All fields are required.",
+    "name": "Name",
+    "email": "Email",
+    "topic": "Topic",
+    "message": "Message",
+    "submit": "Check message",
+    "validated": "All fields are valid. Message delivery will be available in the next phase.",
+    "channels": "Direct contact",
+    "emailTodo": "TODO(Habib) — Confirm a public email address.",
+    "responseTodo": "TODO(Habib) — Confirm the expected response time.",
+    "errors": {
+      "name": "Enter your name.",
+      "email": "Enter a valid email address.",
+      "topic": "Enter a message topic.",
+      "message": "Enter your message."
+    }
   },
   "footer": {
     "socials": "Social profiles"
   },
   "notFound": {
+    "code": "404",
     "title": "Page not found",
     "description": "This page may have moved, or the address may be incorrect.",
-    "home": "Back to home"
+    "home": "Back to home",
+    "projects": "View Projects"
+  },
+  "social": {
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "email": "Email"
+  },
+  "quote": {
+    "text": "Knowledge itself is a power.",
+    "author": "Francis Bacon",
+    "work": "Meditationes Sacrae"
+  },
+  "filters": {
+    "all": "All",
+    "data": "Data",
+    "uiux": "UI/UX",
+    "web": "Web"
+  },
+  "dashboard": {
+    "title": "Interactive dashboard",
+    "frameTitle": "Interactive data dashboard",
+    "open": "Open the dashboard on the provider’s site",
+    "fallback": "If the preview does not load, use the direct link.",
+    "placeholder": "TODO(Habib) — Add an approved public dashboard link and embed URL."
+  },
+  "skills": {
+    "title": "Skills",
+    "items": {
+      "python": "Python",
+      "sql": "SQL",
+      "pandas": "Pandas",
+      "sklearn": "scikit-learn",
+      "figma": "Figma",
+      "canva": "Canva",
+      "html": "HTML",
+      "css": "CSS",
+      "javascript": "JavaScript",
+      "laravel": "Laravel"
+    }
+  },
+  "journey": {
+    "title": "Education and experience",
+    "entries": {
+      "telkom": {
+        "period": "Started July 2026",
+        "title": "AIX Intern",
+        "organization": "Telkom Indonesia",
+        "detail": "TODO(Habib) — Confirm the internship dates and description."
+      },
+      "bios": {
+        "period": "Started February 2025",
+        "title": "Head of Futsal Division",
+        "organization": "BIOS FILKOM",
+        "detail": ""
+      },
+      "raja": {
+        "period": "August–September 2024",
+        "title": "Supervisor Staff",
+        "organization": "Raja Brawijaya 2024",
+        "detail": ""
+      },
+      "university": {
+        "period": "Started August 2023",
+        "title": "Information Systems",
+        "organization": "Brawijaya University",
+        "detail": "Faculty of Computer Science"
+      }
+    }
   }
 }

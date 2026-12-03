@@ -2,8 +2,6 @@
 
 import { useRef, type KeyboardEvent } from 'react';
 
-import { site } from '@content/site';
-
 import { Link, usePathname } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
 
@@ -18,6 +16,8 @@ interface NavItem {
 interface NavbarProps {
   items: NavItem[];
   locale: Locale;
+  nickname: string;
+  languageNames: Record<Locale, string>;
   labels: {
     home: string;
     navigation: string;
@@ -53,7 +53,13 @@ function NavLinks({
   );
 }
 
-export function Navbar({ items, locale, labels }: NavbarProps) {
+export function Navbar({
+  items,
+  locale,
+  nickname,
+  languageNames,
+  labels,
+}: NavbarProps) {
   const pathname = usePathname();
   const menu = useRef<HTMLDetailsElement>(null);
   const menuButton = useRef<HTMLElement>(null);
@@ -78,16 +84,20 @@ export function Navbar({ items, locale, labels }: NavbarProps) {
         <Link
           href="/"
           className="site-name"
-          aria-label={`${site.nickname} · ${labels.home}`}
+          aria-label={`${nickname} · ${labels.home}`}
         >
-          {site.nickname}
+          {nickname}
           <span aria-hidden="true">.</span>
         </Link>
         <nav aria-label={labels.navigation} className="desktop-nav">
           <NavLinks items={items} pathname={pathname} />
         </nav>
         <div className="header-controls">
-          <LanguageSwitcher current={locale} label={labels.language} />
+          <LanguageSwitcher
+            current={locale}
+            label={labels.language}
+            names={languageNames}
+          />
           <ThemeToggle key={locale} label={labels.theme} />
           <details
             className="mobile-menu"

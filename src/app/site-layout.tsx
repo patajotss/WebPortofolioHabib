@@ -4,6 +4,7 @@ import { getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
 
 import { Footer } from '@/components/Footer';
+import { PageMotion } from '@/components/MotionPrimitives';
 import { Navbar } from '@/components/Navbar';
 import type { Locale } from '@/i18n/routing';
 import { appearanceScript } from '@/lib/theme';
@@ -41,6 +42,8 @@ export async function SiteLayout({
           <Navbar
             items={items}
             locale={locale}
+            nickname={t('site.nickname')}
+            languageNames={{ id: t('language.id'), en: t('language.en') }}
             labels={{
               home: t('navigation.home'),
               navigation: t('navigation.label'),
@@ -50,7 +53,7 @@ export async function SiteLayout({
             }}
           />
           <main id="main-content" tabIndex={-1} className="site-main">
-            {children}
+            <PageMotion>{children}</PageMotion>
           </main>
           <Footer locale={locale} />
         </NextIntlClientProvider>

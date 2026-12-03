@@ -4,8 +4,6 @@ import { hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import type { ReactNode } from 'react';
 
-import { site } from '@content/site';
-
 import { routing } from '@/i18n/routing';
 
 import { SiteLayout } from '../site-layout';
@@ -22,9 +20,10 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   const t = await getTranslations({ locale, namespace: 'site' });
+  const name = t('name');
 
   return {
-    title: { default: site.name, template: `%s | ${site.name}` },
+    title: { default: name, template: `%s | ${name}` },
     description: t('description'),
   };
 }

@@ -3,17 +3,14 @@
 import { Link, usePathname } from '@/i18n/navigation';
 import { routing, type Locale } from '@/i18n/routing';
 
-const languageNames: Record<Locale, string> = {
-  id: 'Bahasa Indonesia',
-  en: 'English',
-};
-
 export function LanguageSwitcher({
   current,
   label,
+  names,
 }: {
   current: Locale;
   label: string;
+  names: Record<Locale, string>;
 }) {
   const pathname = usePathname();
 
@@ -28,7 +25,7 @@ export function LanguageSwitcher({
             lang={locale}
           >
             <span aria-hidden="true">{locale.toUpperCase()}</span>
-            <span className="sr-only">{languageNames[locale]}</span>
+            <span className="sr-only">{names[locale]}</span>
           </span>
         ) : (
           <Link
@@ -38,7 +35,7 @@ export function LanguageSwitcher({
             locale={locale}
             hrefLang={locale}
             lang={locale}
-            aria-label={languageNames[locale]}
+            aria-label={names[locale]}
           >
             {locale.toUpperCase()}
           </Link>

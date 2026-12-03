@@ -1,5 +1,7 @@
 {
   "site": {
+    "name": "Muhammad Habib",
+    "nickname": "Habib",
     "description": "Portofolio Muhammad Habib, mahasiswa Sistem Informasi Universitas Brawijaya."
   },
   "navigation": {
@@ -13,7 +15,9 @@
     "contact": "Kontak"
   },
   "language": {
-    "label": "Bahasa"
+    "label": "Bahasa",
+    "id": "Bahasa Indonesia",
+    "en": "English"
   },
   "theme": {
     "light": "Tema terang"
@@ -24,28 +28,163 @@
     "web": "Web Developer"
   },
   "home": {
-    "projects": "Lihat proyek",
-    "contact": "Hubungi saya"
+    "projects": "Lihat Project",
+    "contact": "Hubungi Saya",
+    "lenses": "Jelajahi berdasarkan peran",
+    "lensLegend": "Pilih peran",
+    "skills": "Ringkasan keahlian",
+    "featured": "Proyek pilihan",
+    "emptyFeatured": "Belum ada proyek pilihan untuk ditampilkan.",
+    "allProjects": "Lihat semua proyek",
+    "closingTitle": "Mari terhubung",
+    "roleStatus": "Sorotan untuk {role}"
   },
   "about": {
     "education": "Mahasiswa Sistem Informasi, Fakultas Ilmu Komputer, Universitas Brawijaya.",
-    "placeholder": "TODO(Habib) — Tambahkan bio dan foto profil."
+    "bio": "TODO(Habib) — Tambahkan cerita singkat dan nilai kerja.",
+    "photo": "TODO(Habib) — Tambahkan foto profil profesional.",
+    "photoAlt": "Foto profil Muhammad Habib",
+    "certifications": "Sertifikasi",
+    "verification": "Verifikasi sertifikasi",
+    "credential": "Artificial Intelligence Fundamentals",
+    "issuer": "IBM SkillsBuild",
+    "credentialDetails": "Detail sertifikasi dari IBM",
+    "verificationTodo": "TODO(Habib) — Tambahkan tautan verifikasi badge pribadi."
   },
   "projects": {
-    "placeholder": "TODO(Habib) — Konfirmasi proyek yang ingin ditampilkan."
+    "filter": "Filter kategori proyek",
+    "empty": "Belum ada proyek dalam kategori ini.",
+    "results": "{count, plural, other {# proyek}}",
+    "role": "Peran Habib",
+    "highlighted": "Sorotan",
+    "thumbnail": "TODO(Habib) — Tambahkan thumbnail proyek.",
+    "projectRole": "TODO(Habib) — Konfirmasi peran dan kredit kontribusi.",
+    "summary": "TODO(Habib) — Tambahkan masalah dan pendekatan proyek dalam 1–2 kalimat.",
+    "tags": "TODO(Habib) — Tambahkan tag teknologi.",
+    "links": "TODO(Habib) — Tambahkan tautan proyek yang boleh dipublikasikan.",
+    "confirm": "TODO(Habib) — Konfirmasi pilihan proyek dan izin publikasi.",
+    "linkLabel": {
+      "github": "GitHub",
+      "live": "Live demo",
+      "figma": "Figma",
+      "dashboard": "Dashboard",
+      "report": "Laporan"
+    },
+    "entry": {
+      "dataOne": {
+        "title": "TODO(Habib) — Judul proyek data"
+      },
+      "designOne": {
+        "title": "TODO(Habib) — Judul proyek UI/UX"
+      },
+      "webOne": {
+        "title": "TODO(Habib) — Judul proyek web"
+      },
+      "dataTwo": {
+        "title": "TODO(Habib) — Judul proyek data lainnya"
+      }
+    }
   },
   "resume": {
-    "placeholder": "TODO(Habib) — Tambahkan timeline dan CV PDF bahasa Indonesia dan Inggris."
+    "downloads": "Unduh CV",
+    "downloadId": "Unduh CV ID (PDF sementara)",
+    "downloadEn": "Unduh CV EN (PDF sementara)",
+    "placeholder": "TODO(Habib) — Ganti PDF sementara dengan CV final ID dan EN."
   },
   "contact": {
-    "placeholder": "TODO(Habib) — Konfirmasi email publik dan waktu respons."
+    "formTitle": "Tulis pesan",
+    "required": "Semua kolom wajib diisi.",
+    "name": "Nama",
+    "email": "Email",
+    "topic": "Topik",
+    "message": "Pesan",
+    "submit": "Periksa pesan",
+    "validated": "Semua kolom valid. Pengiriman pesan akan tersedia di fase berikutnya.",
+    "channels": "Kontak langsung",
+    "emailTodo": "TODO(Habib) — Konfirmasi alamat email publik.",
+    "responseTodo": "TODO(Habib) — Konfirmasi perkiraan waktu respons.",
+    "errors": {
+      "name": "Masukkan nama.",
+      "email": "Masukkan alamat email yang valid.",
+      "topic": "Masukkan topik pesan.",
+      "message": "Masukkan isi pesan."
+    }
   },
   "footer": {
     "socials": "Profil sosial"
   },
   "notFound": {
+    "code": "404",
     "title": "Halaman tidak ditemukan",
     "description": "Halaman yang kamu cari mungkin telah dipindahkan atau alamatnya keliru.",
-    "home": "Kembali ke beranda"
+    "home": "Kembali ke beranda",
+    "projects": "Lihat Project"
+  },
+  "social": {
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "email": "Email"
+  },
+  "quote": {
+    "text": "Knowledge itself is a power.",
+    "author": "Francis Bacon",
+    "work": "Meditationes Sacrae"
+  },
+  "filters": {
+    "all": "Semua",
+    "data": "Data",
+    "uiux": "UI/UX",
+    "web": "Web"
+  },
+  "dashboard": {
+    "title": "Dashboard interaktif",
+    "frameTitle": "Dashboard data interaktif",
+    "open": "Buka dashboard di situs penyedia",
+    "fallback": "Jika pratinjau tidak tampil, gunakan tautan langsung.",
+    "placeholder": "TODO(Habib) — Tambahkan URL embed dan tautan dashboard publik yang disetujui."
+  },
+  "skills": {
+    "title": "Keahlian",
+    "items": {
+      "python": "Python",
+      "sql": "SQL",
+      "pandas": "Pandas",
+      "sklearn": "scikit-learn",
+      "figma": "Figma",
+      "canva": "Canva",
+      "html": "HTML",
+      "css": "CSS",
+      "javascript": "JavaScript",
+      "laravel": "Laravel"
+    }
+  },
+  "journey": {
+    "title": "Pendidikan dan pengalaman",
+    "entries": {
+      "telkom": {
+        "period": "Mulai Juli 2026",
+        "title": "AIX Intern",
+        "organization": "Telkom Indonesia",
+        "detail": "TODO(Habib) — Konfirmasi periode dan deskripsi magang."
+      },
+      "bios": {
+        "period": "Mulai Februari 2025",
+        "title": "Kepala Divisi Futsal",
+        "organization": "BIOS FILKOM",
+        "detail": ""
+      },
+      "raja": {
+        "period": "Agustus–September 2024",
+        "title": "Staf Supervisor",
+        "organization": "Raja Brawijaya 2024",
+        "detail": ""
+      },
+      "university": {
+        "period": "Mulai Agustus 2023",
+        "title": "Sistem Informasi",
+        "organization": "Universitas Brawijaya",
+        "detail": "Fakultas Ilmu Komputer"
+      }
+    }
   }
 }

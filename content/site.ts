@@ -1,15 +1,13 @@
 export const site = {
-  name: 'Muhammad Habib',
-  nickname: 'Habib',
-  tagline: {
-    text: 'Knowledge itself is a power.',
-    author: 'Francis Bacon',
-    work: 'Meditationes Sacrae',
-    source:
-      'https://en.wikisource.org/wiki/The_Works_of_Francis_Bacon/Volume_1/Meditationes_Sacrae#OF_HERESIES.',
-  },
+  quoteSource:
+    'https://en.wikisource.org/wiki/The_Works_of_Francis_Bacon/Volume_1/Meditationes_Sacrae#OF_HERESIES.',
   socials: [
-    { label: 'GitHub', href: 'https://github.com/Patajotss' },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/muhammadhabib21/' },
+    { id: 'github', href: 'https://github.com/Patajotss' },
+    { id: 'linkedin', href: 'https://www.linkedin.com/in/muhammadhabib21/' },
   ],
+  email: null as string | null,
+  portrait: null as string | null,
+  certificationDetails:
+    'https://skillsbuild.org/learning-catalog/university-catalog?q=Artificial+Intelligence+Fundamentals',
+  certificationUrl: null as string | null,
 } as const;

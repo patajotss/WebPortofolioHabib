@@ -1,6 +1,5 @@
 import { getLocale, getTranslations } from 'next-intl/server';
 
-import { PageIntro } from '@/components/PageIntro';
 import { Link } from '@/i18n/navigation';
 
 import { SiteLayout } from './site-layout';
@@ -11,12 +10,27 @@ export default async function GlobalNotFound() {
 
   return (
     <SiteLayout locale={locale}>
-      <PageIntro title={t('title')}>
-        <p>{t('description')}</p>
-        <Link href="/" className="action action-primary" locale={locale}>
-          {t('home')}
-        </Link>
-      </PageIntro>
+      <section className="frame error-panel" aria-labelledby="error-title">
+        <span className="error-code" aria-hidden="true">
+          {t('code')}
+        </span>
+        <div className="page-heading">
+          <h1 id="error-title">{t('title')}</h1>
+          <p className="lead">{t('description')}</p>
+          <div className="actions">
+            <Link href="/" className="action action-primary" locale={locale}>
+              {t('home')}
+            </Link>
+            <Link
+              href="/projects"
+              className="action action-secondary"
+              locale={locale}
+            >
+              {t('projects')}
+            </Link>
+          </div>
+        </div>
+      </section>
     </SiteLayout>
   );
 }
