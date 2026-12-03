@@ -7,7 +7,7 @@ npm ci
 npm run dev
 ```
 
-Buka [http://localhost:3000/id](http://localhost:3000/id) atau [http://localhost:3000/en](http://localhost:3000/en). Rute awal menggunakan Bahasa Indonesia, dan pilihan bahasa berikutnya disimpan di browser. Tambahkan `/about`, `/projects`, `/resume`, atau `/contact` setelah prefiks bahasa. Gunakan `/id/404` atau `/en/404` untuk meninjau halaman 404.
+Buka [http://localhost:3000/en](http://localhost:3000/en) atau [http://localhost:3000/id](http://localhost:3000/id). Pengunjung baru membuka versi Inggris. Pilihan bahasa berikutnya disimpan di browser. Tambahkan `/about`, `/projects`, `/resume`, atau `/contact` setelah prefiks bahasa. Gunakan `/id/404` atau `/en/404` untuk meninjau halaman 404.
 
 ## Verifikasi dan build
 
@@ -30,10 +30,25 @@ Bricolage Grotesque memberi karakter pada judul, Inter menjaga keterbacaan isi d
 ## Konten dan environment
 
 - Edit string antarmuka di `messages/id.json` dan `messages/en.json`.
-- Edit tautan sosial, email publik, foto, dan sumber tagline di `content/site.ts`. Daftar skill dan urutan timeline ada di `content/profile.ts`.
+- Edit tautan sosial, foto, dan sumber tagline di `content/site.ts`. Daftar skill dan urutan timeline ada di `content/profile.ts`.
 - Tambahkan proyek ke kelompok `data`, `uiux`, atau `web` di `content/projects.json`. Gunakan `id` yang sama sebagai kunci di `projects.entry` pada kedua file pesan. Entri pesan memuat `title`, `role`, `summary`, dan `thumbnailAlt`. `tags` merujuk ke kunci di `skills.items`. Untuk thumbnail dan foto, letakkan gambar yang disetujui di `public/` dan gunakan path lokal seperti `/projects/foto.webp`.
 - Dashboard menerima provider `looker`, `tableau`, atau `powerbi` dalam data proyek. Isi `embedUrl` dengan URL embed resmi dan `publicUrl` dengan tautan yang boleh dipublikasikan. Pratinjau memakai iframe terbatas dan menyediakan tautan langsung bila ada.
-- PDF di `public/cv/` ditandai sementara. Tombol form hanya memeriksa validasi di browser.
-- `.env.local.example` menyediakan nama variabel untuk integrasi kontak nanti. Salin ke `.env.local` saat layanan kontak mulai dikonfigurasi. Variabel `NEXT_PUBLIC_TURNSTILE_SITE_KEY` dapat dibaca browser. Simpan kunci Resend dan Turnstile secret di sisi server.
+- `public/cv/muhammad-habib-cv-en.pdf` adalah salinan publik CV Inggris. Gunakan `public/cv/cv-habib-id-placeholder.pdf` sebagai placeholder sampai CV ID siap, lalu perbarui nama berkas dan label di halaman Resume.
+
+## Kontak, analytics, dan SEO
+
+Salin `.env.local.example` ke `.env.local` untuk pengujian lokal. Atur nilai produksi lewat environment variables di Vercel.
+
+| Variabel               | Isi                                                                                 |
+| ---------------------- | ----------------------------------------------------------------------------------- |
+| `RESEND_API_KEY`       | Kunci server Resend yang diizinkan mengirim email                                   |
+| `RESEND_FROM_EMAIL`    | Alamat pengirim pada domain yang telah diverifikasi di Resend                       |
+| `CONTACT_TO_EMAIL`     | Alamat penerima pesan yang hanya digunakan server                                   |
+| `CONTACT_PUBLIC_EMAIL` | Alamat email yang boleh ditampilkan dan ditautkan dari situs                        |
+| `SITE_URL`             | Origin HTTPS final yang dipakai canonical, hreflang, sitemap, dan URL gambar sosial |
+
+Form memakai validasi server, honeypot, dan batas lima percobaan per sepuluh menit dalam memori tiap instance. Jika konfigurasi Resend belum lengkap, halaman kontak menampilkan status layanan dan tautan alternatif. `NEXT_PUBLIC_TURNSTILE_SITE_KEY` dan `TURNSTILE_SECRET_KEY` disediakan untuk integrasi Turnstile berikutnya.
+
+Aktifkan Web Analytics dan Speed Insights di proyek Vercel. Event aplikasi tercatat di konsol browser saat menjalankan `npm run dev`. Deploy produksi dengan `SITE_URL` terisi untuk mengaktifkan indeksasi bersamaan dengan sitemap. Preview dan build produksi tanpa domain dikonfigurasi sebagai noindex.
 
 Lihat [PRD](<PRD — Website Portofolio Pribadi Habib.md>), [AGENTS.md](AGENTS.md), dan [PLAN.md](PLAN.md) untuk ruang lingkup dan standar kualitas.
