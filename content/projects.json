@@ -1,0 +1,92 @@
+{
+  "data": [
+    {
+      "id": "data-placeholder",
+      "title": {
+        "id": "TODO(Habib) — Judul proyek data",
+        "en": "TODO(Habib) — Data project title"
+      },
+      "summary": {
+        "id": "TODO(Habib) — Tambahkan ringkasan dan tag teknologi.",
+        "en": "TODO(Habib) — Add a summary and technology tags."
+      },
+      "tags": [],
+      "links": [
+        {
+          "href": null,
+          "label": {
+            "id": "TODO(Habib) — Tautan dashboard",
+            "en": "TODO(Habib) — Dashboard link"
+          }
+        }
+      ],
+      "thumbnail": {
+        "src": null,
+        "alt": {
+          "id": "TODO(Habib) — Teks alternatif thumbnail proyek data",
+          "en": "TODO(Habib) — Data project thumbnail alt text"
+        }
+      }
+    }
+  ],
+  "uiux": [
+    {
+      "id": "uiux-placeholder",
+      "title": {
+        "id": "TODO(Habib) — Judul proyek UI/UX",
+        "en": "TODO(Habib) — UI/UX project title"
+      },
+      "summary": {
+        "id": "TODO(Habib) — Tambahkan ringkasan dan tag teknologi.",
+        "en": "TODO(Habib) — Add a summary and technology tags."
+      },
+      "tags": [],
+      "links": [
+        {
+          "href": null,
+          "label": {
+            "id": "TODO(Habib) — Tautan prototipe",
+            "en": "TODO(Habib) — Prototype link"
+          }
+        }
+      ],
+      "thumbnail": {
+        "src": null,
+        "alt": {
+          "id": "TODO(Habib) — Teks alternatif thumbnail proyek UI/UX",
+          "en": "TODO(Habib) — UI/UX project thumbnail alt text"
+        }
+      }
+    }
+  ],
+  "web": [
+    {
+      "id": "web-placeholder",
+      "title": {
+        "id": "TODO(Habib) — Judul proyek web",
+        "en": "TODO(Habib) — Web project title"
+      },
+      "summary": {
+        "id": "TODO(Habib) — Tambahkan ringkasan dan tag teknologi.",
+        "en": "TODO(Habib) — Add a summary and technology tags."
+      },
+      "tags": [],
+      "links": [
+        {
+          "href": null,
+          "label": {
+            "id": "TODO(Habib) — Tautan demo atau repositori",
+            "en": "TODO(Habib) — Demo or repository link"
+          }
+        }
+      ],
+      "thumbnail": {
+        "src": null,
+        "alt": {
+          "id": "TODO(Habib) — Teks alternatif thumbnail proyek web",
+          "en": "TODO(Habib) — Web project thumbnail alt text"
+        }
+      }
+    }
+  ]
+}

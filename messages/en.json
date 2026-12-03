@@ -1,0 +1,51 @@
+{
+  "site": {
+    "description": "Portfolio of Muhammad Habib, an Information Systems student at Brawijaya University."
+  },
+  "navigation": {
+    "label": "Main navigation",
+    "menu": "Menu",
+    "skip": "Skip to content",
+    "home": "Home",
+    "about": "About",
+    "projects": "Projects",
+    "resume": "Resume",
+    "contact": "Contact"
+  },
+  "language": {
+    "label": "Language"
+  },
+  "theme": {
+    "light": "Light theme"
+  },
+  "roles": {
+    "data": "Data Analyst",
+    "uiux": "UI/UX Designer",
+    "web": "Web Developer"
+  },
+  "home": {
+    "projects": "View projects",
+    "contact": "Contact me"
+  },
+  "about": {
+    "education": "Information Systems student at the Faculty of Computer Science, Brawijaya University.",
+    "placeholder": "TODO(Habib) — Add a bio and profile photo."
+  },
+  "projects": {
+    "placeholder": "TODO(Habib) — Confirm which projects to feature."
+  },
+  "resume": {
+    "placeholder": "TODO(Habib) — Add the timeline and Indonesian and English CV PDFs."
+  },
+  "contact": {
+    "placeholder": "TODO(Habib) — Confirm a public email address and response time."
+  },
+  "footer": {
+    "socials": "Social profiles"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "This page may have moved, or the address may be incorrect.",
+    "home": "Back to home"
+  }
+}
