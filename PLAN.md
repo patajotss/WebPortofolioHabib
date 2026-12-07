@@ -1,5 +1,19 @@
 # Rencana Portofolio Habib
 
+## Iterasi PRD v2
+
+[PRD v2](<PRD v2 — Website Portofolio Pribadi Habib.md>) mengarahkan iterasi pada repo yang sudah ada. Urutan awal mengutamakan rekruter magang dan posisi awal karier, dengan ruang setara bagi tiga peran.
+
+| Tugas | Kriteria penerimaan |
+| --- | --- |
+| Terapkan kerangka dan tema | Desktop memakai sidebar kaca, ponsel memakai dock berlabel dengan ruang aman, lima tautan punya keadaan aktif, dan CV serta bahasa tetap terjangkau. Tema putih-kobalt menjadi default. Preferensi gelap tetap tersimpan. |
+| Hubungkan Home dengan katalog | Intro dan preview muncul bersebelahan di desktop serta berurutan di ponsel. Pemilih peran memperbarui karya dan skill terkait. Karya pilihan membuka kategori yang sesuai di Projects. |
+| Terapkan gaya bersama dan uji alur | Projects, About, Resume, Contact, dan 404 mengikuti token yang sama. Kutipan tetap berbahasa Inggris di About. Uji rute, navigasi keyboard, preferensi tema, pemilih peran, filter, dan perpindahan bahasa. |
+| Finalkan konten | Tinjau screenshot, kontribusi, tautan, CV final, dan izin publikasi. Isi sedikitnya empat proyek lengkap dengan minimal satu karya per kategori. |
+| QA dan rilis | Penuhi kriteria §6 PRD v2, mulai dari build lokal hingga verifikasi layanan produksi setelah mendapat izin rilis. |
+
+## Riwayat rencana v1
+
 [PRD — Website Portofolio Pribadi Habib](<PRD — Website Portofolio Pribadi Habib.md>) menjadi acuan lingkup, prioritas, dan penerimaan. Perkiraan 6–8 minggu bersifat fleksibel. M6 dimulai setelah empat minggu data produksi. Fase 0 berhenti pada audit dan dokumentasi. Pekerjaan berikutnya menunggu `LANJUT` dari Habib.
 
 Rujukan `AC-01` sampai `AC-10` mengikuti nomor kriteria MVP di §18 PRD. `FR` merujuk nomor kebutuhan fungsional di §8. Tugas discovery dan desain menghasilkan bahan review untuk kriteria tersebut. Kriteria implementasi diperiksa pada build, QA, dan rilis.

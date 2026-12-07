@@ -2,8 +2,8 @@
 
 ## Acuan dan batas pekerjaan
 
-- Baca seluruh [PRD — Website Portofolio Pribadi Habib](<PRD — Website Portofolio Pribadi Habib.md>) sebelum bekerja. PRD mengatur keputusan produk apabila berbeda dengan prompt. Laporkan perbedaannya kepada Habib.
-- Gunakan [PLAN.md](PLAN.md) untuk urutan M0–M6 dan kriteria penerimaan tiap tugas. Fase 0 mencakup discovery dan dokumentasi. Mulai fase berikutnya setelah Habib menulis `LANJUT`.
+- Baca seluruh [PRD v2 — Website Portofolio Pribadi Habib](<PRD v2 — Website Portofolio Pribadi Habib.md>) sebelum bekerja. [PRD v1](<PRD — Website Portofolio Pribadi Habib.md>) mencatat keputusan awal. Laporkan perbedaan yang memengaruhi pekerjaan kepada Habib.
+- Gunakan bagian iterasi v2 di [PLAN.md](PLAN.md) untuk pekerjaan aktif dan rujuk M0–M6 untuk riwayat. Mulai fase berikutnya setelah Habib mengarahkan untuk lanjut.
 - Portofolio lama di `C:\Users\Hp\Documents\portfolio` hanya boleh dibaca. Dilarang mengubah, menghapus, atau memindahkan isinya. Jangan menghapus atau menimpa PRD.
 - Tanyakan keputusan yang ambigu atau berdampak besar kepada Habib dengan opsi dan rekomendasi. Habib menyetujui desain, fakta, konten, dan rilis. Codex mengimplementasikan dan memverifikasi. Claude membantu perencanaan dan copy sesuai PRD.
 
@@ -48,7 +48,7 @@ public/                Media yang disetujui, favicon, OG image, dan CV PDF ID/EN
 - Simpan katalog proyek di satu sumber. Gunakan satu ID stabil untuk setiap proyek, metadata bersama untuk filter dan analitik, serta bidang terlokalisasi untuk ID/EN. Pisahkan string antarmuka dari komponen dan rahasia dari kode klien.
 - Fakta yang dapat dipakai saat ini adalah nama panggilan Habib, status mahasiswa Sistem Informasi di Fakultas Ilmu Komputer Universitas Brawijaya, tiga peran yang disebut di atas, GitHub `Patajotss`, dan LinkedIn `muhammadhabib21`.
 - Tandai nama lengkap, email, foto, logo, CV, detail proyek, dan fakta lain yang belum diberikan dengan `TODO(Habib)` dalam kedua bahasa. Contoh ID `TODO(Habib) — Tambahkan ringkasan proyek` dan EN `TODO(Habib) — Add a project summary`. Publikasikan klaim, angka, hasil, dan materi tim setelah Habib memvalidasi dan menyetujuinya. Perlakukan CV dan salinan lama sebagai bahan review.
-- Adaptasi prinsip visual Hermes Agent. Jangan menyalin aset, teks, atau kode situs referensi. Gunakan ilustrasi sendiri atau hasil kerja yang Habib setujui dengan izin publikasi yang jelas.
+- Gunakan prinsip visual dari portofolio Rafie dan Glisse sesuai PRD v2, dengan dasar terang putih-kobalt, sidebar desktop, dock mobile, dan sorotan karya berdasarkan peran. Buat komponen, ilustrasi, dan copy sendiri, serta gunakan karya Habib yang sudah mendapat izin publikasi.
 
 ## Alur kerja
 
