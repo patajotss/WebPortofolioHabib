@@ -41,6 +41,14 @@ export default async function AboutPage({ params }: LocalePageProps) {
         />
       </section>
       <ScrollSection>
+        <figure className="tagline" lang="en">
+          <blockquote cite={site.quoteSource}>“{t('quote.text')}”</blockquote>
+          <figcaption>
+            {t('quote.author')} · <cite>{t('quote.work')}</cite>
+          </figcaption>
+        </figure>
+      </ScrollSection>
+      <ScrollSection>
         <section aria-labelledby="skills-heading">
           <div className="section-heading">
             <h2 id="skills-heading">{t('skills.title')}</h2>

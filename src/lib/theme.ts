@@ -2,8 +2,9 @@ export const themeStorageKey = 'portfolio-theme';
 
 const restoreTheme = `
   try {
-    if (localStorage.getItem(${JSON.stringify(themeStorageKey)}) === 'light') {
-      document.documentElement.dataset.theme = 'light';
+    const theme = localStorage.getItem(${JSON.stringify(themeStorageKey)});
+    if (theme === 'light' || theme === 'dark') {
+      document.documentElement.dataset.theme = theme;
     }
   } catch {}
 `;

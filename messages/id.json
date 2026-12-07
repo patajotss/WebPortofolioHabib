@@ -6,7 +6,7 @@
   },
   "navigation": {
     "label": "Navigasi utama",
-    "menu": "Menu",
+    "cv": "CV",
     "skip": "Lewati ke konten",
     "home": "Beranda",
     "about": "Tentang",
@@ -20,7 +20,7 @@
     "en": "English"
   },
   "theme": {
-    "light": "Tema terang"
+    "dark": "Tema gelap"
   },
   "roles": {
     "data": "Data Analyst",
@@ -28,16 +28,15 @@
     "web": "Web Developer"
   },
   "home": {
-    "projects": "Lihat Project",
+    "projects": "Lihat Proyek",
     "contact": "Hubungi Saya",
-    "lenses": "Jelajahi berdasarkan peran",
+    "education": "Mahasiswa Sistem Informasi Universitas Brawijaya",
     "lensLegend": "Pilih peran",
     "skills": "Ringkasan keahlian",
     "featured": "Proyek pilihan",
     "emptyFeatured": "Belum ada proyek pilihan untuk ditampilkan.",
     "allProjects": "Lihat semua proyek",
-    "closingTitle": "Mari terhubung",
-    "roleStatus": "Sorotan untuk {role}"
+    "closingTitle": "Mari terhubung"
   },
   "about": {
     "education": "Mahasiswa Sistem Informasi, Fakultas Ilmu Komputer, Universitas Brawijaya.",
@@ -56,7 +55,6 @@
     "empty": "Belum ada proyek dalam kategori ini.",
     "results": "{count, plural, other {# proyek}}",
     "role": "Peran Habib",
-    "highlighted": "Sorotan",
     "thumbnail": "TODO(Habib) — Tambahkan thumbnail proyek.",
     "projectRole": "TODO(Habib) — Konfirmasi peran dan kredit kontribusi.",
     "summary": "TODO(Habib) — Tambahkan masalah dan pendekatan proyek dalam 1–2 kalimat.",
@@ -64,11 +62,11 @@
     "links": "TODO(Habib) — Tambahkan tautan proyek yang boleh dipublikasikan.",
     "confirm": "TODO(Habib) — Konfirmasi pilihan proyek dan izin publikasi.",
     "linkLabel": {
-      "github": "GitHub",
-      "live": "Live demo",
-      "figma": "Figma",
-      "dashboard": "Dashboard",
-      "report": "Laporan"
+      "github": "Lihat kode",
+      "live": "Buka demo",
+      "figma": "Buka Figma",
+      "dashboard": "Lihat dashboard",
+      "report": "Baca laporan"
     },
     "entry": {
       "dataOne": {

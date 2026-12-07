@@ -1,8 +1,9 @@
 import { getTranslations } from 'next-intl/server';
+import { Suspense } from 'react';
 
 import { DashboardEmbed } from '@/components/DashboardEmbed';
 import { ScrollSection } from '@/components/MotionPrimitives';
-import { ProjectsExplorer } from '@/components/ProjectsExplorer';
+import { ProjectGrid, ProjectsExplorer } from '@/components/ProjectsExplorer';
 import { readPageLocale, type LocalePageProps } from '@/i18n/page-locale';
 import { getProjectContent } from '@/lib/project-content';
 import { pageMetadata } from '@/lib/seo';
@@ -37,21 +38,27 @@ export default async function ProjectsPage({ params }: LocalePageProps) {
           <h1 id="projects-title">{t('navigation.projects')}</h1>
           <p className="placeholder">{t('projects.confirm')}</p>
         </div>
-        <ProjectsExplorer
-          projects={projects.cards}
-          options={[...options]}
-          labels={{
-            filter: t('projects.filter'),
-            empty: t('projects.empty'),
-            cards: projects.labels,
-          }}
-          resultCounts={{
-            all: count('all'),
-            data: count('data'),
-            uiux: count('uiux'),
-            web: count('web'),
-          }}
-        />
+        <Suspense
+          fallback={
+            <ProjectGrid projects={projects.cards} labels={projects.labels} />
+          }
+        >
+          <ProjectsExplorer
+            projects={projects.cards}
+            options={[...options]}
+            labels={{
+              filter: t('projects.filter'),
+              empty: t('projects.empty'),
+              cards: projects.labels,
+            }}
+            resultCounts={{
+              all: count('all'),
+              data: count('data'),
+              uiux: count('uiux'),
+              web: count('web'),
+            }}
+          />
+        </Suspense>
       </section>
       <ScrollSection>
         <DashboardEmbed

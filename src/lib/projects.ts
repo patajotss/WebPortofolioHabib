@@ -23,5 +23,4 @@ export interface ProjectCardLabels {
   thumbnail: string;
   tags: string;
   links: string;
-  highlighted: string;
 }

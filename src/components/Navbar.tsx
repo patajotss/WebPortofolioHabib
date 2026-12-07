@@ -1,56 +1,34 @@
 'use client';
 
-import { useRef, type KeyboardEvent } from 'react';
-
 import { Link, usePathname } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
+import { siteRoutes, type SitePage } from '@/lib/site-routes';
 
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { ThemeToggle } from './ThemeToggle';
 
-interface NavItem {
-  href: string;
-  label: string;
-}
+const icons: Record<SitePage, string> = {
+  home: 'M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z',
+  projects: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+  about:
+    'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21v-2a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2',
+  resume: 'M5 3h9l5 5v13H5zM14 3v5h5M9 12h6m-6 4h6',
+  contact: 'M3 5h18v14H3zM3 6l9 7 9-7',
+};
 
 interface NavbarProps {
-  items: NavItem[];
+  items: { page: SitePage; label: string }[];
   locale: Locale;
   nickname: string;
   languageNames: Record<Locale, string>;
   labels: {
     home: string;
     navigation: string;
-    menu: string;
     language: string;
     theme: string;
+    resume: string;
+    cv: string;
   };
-}
-
-function NavLinks({
-  items,
-  pathname,
-  onSelect,
-}: {
-  items: NavItem[];
-  pathname: string;
-  onSelect?: () => void;
-}) {
-  return (
-    <ul className="nav-links">
-      {items.map(({ href, label }) => (
-        <li key={href}>
-          <Link
-            href={href}
-            aria-current={href === pathname ? 'page' : undefined}
-            onClick={onSelect}
-          >
-            {label}
-          </Link>
-        </li>
-      ))}
-    </ul>
-  );
 }
 
 export function Navbar({
@@ -61,63 +39,66 @@ export function Navbar({
   labels,
 }: NavbarProps) {
   const pathname = usePathname();
-  const menu = useRef<HTMLDetailsElement>(null);
-  const menuButton = useRef<HTMLElement>(null);
-
-  function closeMenuAndFocus() {
-    if (menu.current?.open) {
-      menu.current.open = false;
-      menuButton.current?.focus();
-    }
-  }
-
-  function handleMenuKey(event: KeyboardEvent<HTMLDetailsElement>) {
-    if (event.key === 'Escape' && menu.current?.open) {
-      event.preventDefault();
-      closeMenuAndFocus();
-    }
-  }
 
   return (
-    <header className="site-header">
-      <div className="frame header-inner">
+    <>
+      <header className="site-header">
         <Link
           href="/"
           className="site-name"
           aria-label={`${nickname} · ${labels.home}`}
         >
+          <span className="site-monogram" aria-hidden="true">
+            {nickname[0]}
+          </span>
           {nickname}
-          <span aria-hidden="true">.</span>
         </Link>
-        <nav aria-label={labels.navigation} className="desktop-nav">
-          <NavLinks items={items} pathname={pathname} />
-        </nav>
         <div className="header-controls">
           <LanguageSwitcher
             current={locale}
             label={labels.language}
             names={languageNames}
           />
-          <ThemeToggle key={locale} label={labels.theme} />
-          <details
-            className="mobile-menu"
-            key={pathname}
-            ref={menu}
-            onKeyDown={handleMenuKey}
+          <ThemeToggle label={labels.theme} />
+          <Link
+            href="/resume"
+            className="control cv-shortcut"
+            aria-label={labels.resume}
           >
-            <summary className="control" ref={menuButton}>
-              {labels.menu}
-            </summary>
-            <nav aria-label={labels.navigation} className="mobile-nav">
-              <NavLinks
-                items={items}
-                pathname={pathname}
-                onSelect={closeMenuAndFocus}
-              />
-            </nav>
-          </details>
+            {labels.cv}
+          </Link>
         </div>
-      </div>
-    </header>
+      </header>
+      <nav aria-label={labels.navigation} className="site-nav">
+        <ul className="nav-links">
+          {items.map(({ page, label }) => {
+            const href = siteRoutes[page];
+            return (
+              <li key={page}>
+                <Link
+                  href={href}
+                  aria-current={href === pathname ? 'page' : undefined}
+                >
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d={icons[page]} />
+                  </svg>
+                  <span>{label}</span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+    </>
   );
 }

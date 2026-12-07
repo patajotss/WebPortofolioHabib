@@ -2,49 +2,40 @@
 
 import { useState } from 'react';
 
-import { Link } from '@/i18n/navigation';
 import { trackEvent } from '@/lib/analytics';
-import type {
-  ProjectCardData,
-  ProjectCardLabels,
-  ProjectCategory,
-} from '@/lib/projects';
+import type { ProjectCardData } from '@/lib/projects';
 
 import { ChoiceGroup } from './ChoiceGroup';
-import { ProjectCard } from './ProjectCard';
+import { MediaBlock } from './MediaBlock';
 import { SkillList, type RoleSummary } from './SkillList';
 
 export function RoleLens({
   roles,
   featured,
-  cards,
   labels,
 }: {
   roles: RoleSummary[];
   featured: ProjectCardData[];
-  cards: ProjectCardLabels;
   labels: {
-    title: string;
     picker: string;
     skills: string;
-    featured: string;
     empty: string;
-    allProjects: string;
-    roleStatus: Record<ProjectCategory, string>;
+    thumbnail: string;
   };
 }) {
-  const [category, selectCategory] = useState<ProjectCategory>('data');
+  const [category, selectCategory] = useState(
+    featured.find((project) => project.thumbnail && project.links.length)
+      ?.category ?? 'data',
+  );
   const selected = roles.find((role) => role.category === category);
-  const ordered = [
-    ...featured.filter((project) => project.category === category),
-    ...featured.filter((project) => project.category !== category),
-  ];
+  const matches = featured.filter((project) => project.category === category);
+  const project =
+    matches.find((item) => item.thumbnail && item.links.length) ?? matches[0];
 
   return (
-    <div className="frame section-stack">
-      <section className="role-lens" aria-labelledby="lens-title">
-        <div className="lens-controls">
-          <h2 id="lens-title">{labels.title}</h2>
+    <div className="spotlight">
+      <div className="spotlight-stage">
+        <div className="spotlight-picker glass-surface">
           <ChoiceGroup
             label={labels.picker}
             options={roles.map((role) => ({
@@ -58,36 +49,26 @@ export function RoleLens({
             }}
           />
         </div>
-        <div className="lens-summary">
-          <h3>{labels.skills}</h3>
-          <p className="sr-only" role="status">
-            {labels.roleStatus[category]}
-          </p>
-          <SkillList items={selected?.skills ?? []} />
-        </div>
-      </section>
-      <section aria-labelledby="featured-title" className="featured-section">
-        <div className="section-heading section-heading-split">
-          <h2 id="featured-title">{labels.featured}</h2>
-          <Link className="action action-secondary" href="/projects">
-            {labels.allProjects}
-          </Link>
-        </div>
-        {ordered.length ? (
-          <div className="project-grid featured-grid">
-            {ordered.map((project) => (
-              <ProjectCard
-                key={project.id}
-                project={project}
-                labels={cards}
-                highlighted={project.category === category}
-              />
-            ))}
-          </div>
+        <MediaBlock
+          asset={project?.thumbnail ?? null}
+          category={category}
+          placeholder={labels.thumbnail}
+          sizes="(max-width: 720px) 92vw, 560px"
+        />
+      </div>
+      <div className="spotlight-caption" aria-live="polite" aria-atomic="true">
+        {project ? (
+          <>
+            <h2>{project.title}</h2>
+            <p>{project.role}</p>
+          </>
         ) : (
-          <p className="placeholder">{labels.empty}</p>
+          <p>{labels.empty}</p>
         )}
-      </section>
+        {!!selected?.skills.length && (
+          <SkillList label={labels.skills} items={selected.skills} />
+        )}
+      </div>
     </div>
   );
 }

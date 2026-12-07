@@ -8,18 +8,12 @@ import { TrackedLink } from './TrackedLink';
 export function ProjectCard({
   project,
   labels,
-  highlighted = false,
 }: {
   project: ProjectCardData;
   labels: ProjectCardLabels;
-  highlighted?: boolean;
 }) {
   return (
-    <PressableCard
-      className={
-        highlighted ? 'project-card project-card-highlighted' : 'project-card'
-      }
-    >
+    <PressableCard className="project-card">
       <MediaBlock
         asset={project.thumbnail}
         category={project.category}
@@ -28,9 +22,6 @@ export function ProjectCard({
       <div className="project-card-body">
         <div className="project-card-meta">
           <span lang="en">{project.categoryLabel}</span>
-          {highlighted && (
-            <span className="project-highlight">{labels.highlighted}</span>
-          )}
         </div>
         <h3>{project.title}</h3>
         <p>{project.summary}</p>
@@ -46,10 +37,15 @@ export function ProjectCard({
         <div className="project-links">
           {project.links.length ? (
             <ul>
-              {project.links.map(({ href, label }) => (
+              {project.links.map(({ href, label }, index) => (
                 <li key={label}>
                   <TrackedLink
                     href={href}
+                    className={
+                      index === 0
+                        ? 'action action-secondary project-primary-link'
+                        : undefined
+                    }
                     event={{
                       name: 'project_card_click',
                       properties: { project: project.title },

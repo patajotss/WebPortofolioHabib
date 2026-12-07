@@ -14,8 +14,13 @@ import {
 } from './projects';
 import { httpsUrl } from './urls';
 
-const linkKinds = ['github', 'live', 'figma', 'dashboard', 'report'] as const;
-type LinkKind = (typeof linkKinds)[number];
+type LinkKind = 'github' | 'live' | 'figma' | 'dashboard' | 'report';
+
+const linkOrder: Record<ProjectCategory, LinkKind[]> = {
+  data: ['dashboard', 'report', 'github', 'live', 'figma'],
+  uiux: ['figma', 'live', 'report', 'github', 'dashboard'],
+  web: ['live', 'github', 'figma', 'report', 'dashboard'],
+};
 
 interface EntryCopy {
   title: string;
@@ -56,7 +61,6 @@ export async function getProjectContent(locale: Locale) {
     thumbnail: t('projects.thumbnail'),
     tags: t('projects.tags'),
     links: t('projects.links'),
-    highlighted: t('projects.highlighted'),
   };
 
   const cards = projectCategories.flatMap((category) =>
@@ -75,7 +79,7 @@ export async function getProjectContent(locale: Locale) {
         tags: project.tags.flatMap((key) =>
           Object.hasOwn(technologies, key) ? [technologies[key]] : [],
         ),
-        links: linkKinds.flatMap((kind) => {
+        links: linkOrder[category].flatMap((kind) => {
           const url = httpsUrl(project.links[kind]);
           return url
             ? [{ href: url.href, label: t(`projects.linkLabel.${kind}`) }]
@@ -91,13 +95,23 @@ export async function getProjectContent(locale: Locale) {
     }),
   );
 
+  const featured = cards
+    .filter((entry) => entry.featured)
+    .map(({ card }) => card);
+  const leads = projectCategories.flatMap((category) => {
+    const matches = featured.filter((card) => card.category === category);
+    const lead =
+      matches.find((card) => card.thumbnail && card.links.length) ?? matches[0];
+    return lead ? [lead] : [];
+  });
+
   return {
     labels,
     cards: cards.map(({ card }) => card),
-    featured: cards
-      .filter(({ featured }) => featured)
-      .slice(0, 4)
-      .map(({ card }) => card),
+    featured: [
+      ...leads,
+      ...featured.filter((card) => !leads.includes(card)),
+    ].slice(0, 4),
     dashboards: cards.flatMap(({ dashboard }) =>
       dashboard ? [dashboard] : [],
     ),

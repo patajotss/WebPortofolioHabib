@@ -7,9 +7,15 @@ export interface RoleSummary {
   skills: string[];
 }
 
-export function SkillList({ items }: { items: string[] }) {
+export function SkillList({
+  items,
+  label,
+}: {
+  items: string[];
+  label?: string;
+}) {
   return (
-    <ul className="skill-list">
+    <ul className="skill-list" aria-label={label}>
       {items.map((skill) => (
         <li key={skill}>{skill}</li>
       ))}

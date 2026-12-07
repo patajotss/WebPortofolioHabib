@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 
 import { trackEvent } from '@/lib/analytics';
 
@@ -26,7 +26,9 @@ export function ProjectsExplorer({
   labels: { filter: string; empty: string; cards: ProjectCardLabels };
   resultCounts: Record<CategoryFilter, string>;
 }) {
-  const [category, setCategory] = useState<CategoryFilter>('all');
+  const value = useSearchParams().get('category');
+  const category =
+    options.find((option) => option.value === value)?.value ?? 'all';
   const visible =
     category === 'all'
       ? projects
@@ -40,7 +42,10 @@ export function ProjectsExplorer({
           options={options}
           selected={category}
           onSelect={(category) => {
-            setCategory(category);
+            const url = new URL(window.location.href);
+            if (category === 'all') url.searchParams.delete('category');
+            else url.searchParams.set('category', category);
+            window.history.replaceState(null, '', url);
             trackEvent({ name: 'filter_used', properties: { category } });
           }}
         />
@@ -49,18 +54,26 @@ export function ProjectsExplorer({
         </p>
       </div>
       {visible.length ? (
-        <div className="project-grid">
-          {visible.map((project) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              labels={labels.cards}
-            />
-          ))}
-        </div>
+        <ProjectGrid projects={visible} labels={labels.cards} />
       ) : (
         <p className="placeholder empty-panel">{labels.empty}</p>
       )}
     </>
+  );
+}
+
+export function ProjectGrid({
+  projects,
+  labels,
+}: {
+  projects: ProjectCardData[];
+  labels: ProjectCardLabels;
+}) {
+  return (
+    <div className="project-grid">
+      {projects.map((project) => (
+        <ProjectCard key={project.id} project={project} labels={labels} />
+      ))}
+    </div>
   );
 }

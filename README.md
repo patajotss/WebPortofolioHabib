@@ -23,7 +23,7 @@ Gunakan `npm run format` untuk memformat kode. Versi paket dipatok di lockfile.
 
 ## Warna dan font
 
-Tema gelap adalah awal yang digunakan. Tombol Tema terang menyimpan preferensi di browser. Saat menjalankan `npm run dev`, buka ulang halaman dengan `?accent=amber` atau `?accent=blue` untuk membandingkan preset. Aksen bawaan sementara adalah amber. Ganti nilai `--accent` di `src/app/globals.css` untuk mengubah preset bawaan.
+Tema putih dengan aksen kobalt tampil pada kunjungan pertama. Tombol tema gelap menyimpan preferensi di browser. Saat menjalankan `npm run dev`, buka ulang halaman dengan `?accent=amber` atau `?accent=blue` untuk membandingkan preset.
 
 Bricolage Grotesque memberi karakter pada judul, Inter menjaga keterbacaan isi dalam dua bahasa, dan IBM Plex Mono membedakan label teknis. Ketiganya dimuat dari paket lokal melalui `next/font`.
 

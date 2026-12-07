@@ -6,22 +6,29 @@ export function MediaBlock({
   asset,
   placeholder,
   category,
+  sizes,
 }: {
   asset: ImageAsset | null;
   placeholder: string;
   category: ProjectCategory | 'portrait';
+  sizes?: string;
 }) {
   return (
-    <div className="media-block" data-kind={category}>
+    <div
+      className="media-block"
+      data-kind={category}
+      data-placeholder={asset === null}
+    >
       {asset ? (
         <Image
           fill
           src={asset.src}
           alt={asset.alt}
           sizes={
-            category === 'portrait'
+            sizes ??
+            (category === 'portrait'
               ? '(max-width: 720px) 90vw, 380px'
-              : '(max-width: 640px) 90vw, (max-width: 940px) 44vw, 360px'
+              : '(max-width: 640px) 90vw, (max-width: 940px) 44vw, 360px')
           }
         />
       ) : (

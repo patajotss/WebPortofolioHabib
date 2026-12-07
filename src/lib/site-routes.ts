@@ -2,8 +2,8 @@ import type { Locale } from '@/i18n/routing';
 
 export const siteRoutes = {
   home: '/',
-  about: '/about',
   projects: '/projects',
+  about: '/about',
   resume: '/resume',
   contact: '/contact',
 } as const;

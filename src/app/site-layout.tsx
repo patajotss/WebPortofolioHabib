@@ -12,7 +12,7 @@ import { PageMotion } from '@/components/MotionPrimitives';
 import { Navbar } from '@/components/Navbar';
 import { routing, type Locale } from '@/i18n/routing';
 import { getSeoSite } from '@/lib/seo';
-import { localizedPath, sitePages, siteRoutes } from '@/lib/site-routes';
+import { localizedPath, sitePages } from '@/lib/site-routes';
 import { appearanceScript } from '@/lib/theme';
 
 import { fontVariables } from './fonts';
@@ -28,7 +28,7 @@ export async function SiteLayout({
   const t = await getTranslations({ locale });
 
   const items = sitePages.map((page) => ({
-    href: siteRoutes[page],
+    page,
     label: t(`navigation.${page}`),
   }));
   const { canonicalOrigin } = getSeoSite();
@@ -62,23 +62,26 @@ export async function SiteLayout({
           {t('navigation.skip')}
         </a>
         <NextIntlClientProvider locale={locale} messages={null}>
-          <Navbar
-            items={items}
-            locale={locale}
-            nickname={t('site.nickname')}
-            languageNames={{ id: t('language.id'), en: t('language.en') }}
-            labels={{
-              home: t('navigation.home'),
-              navigation: t('navigation.label'),
-              menu: t('navigation.menu'),
-              language: t('language.label'),
-              theme: t('theme.light'),
-            }}
-          />
-          <main id="main-content" tabIndex={-1} className="site-main">
-            <PageMotion>{children}</PageMotion>
-          </main>
-          <Footer locale={locale} />
+          <div className="site-shell">
+            <Navbar
+              items={items}
+              locale={locale}
+              nickname={t('site.nickname')}
+              languageNames={{ id: t('language.id'), en: t('language.en') }}
+              labels={{
+                home: t('navigation.home'),
+                navigation: t('navigation.label'),
+                language: t('language.label'),
+                theme: t('theme.dark'),
+                resume: t('navigation.resume'),
+                cv: t('navigation.cv'),
+              }}
+            />
+            <main id="main-content" tabIndex={-1} className="site-main">
+              <PageMotion>{children}</PageMotion>
+            </main>
+            <Footer locale={locale} />
+          </div>
         </NextIntlClientProvider>
         {process.env.VERCEL === '1' && (
           <>

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useSyncExternalStore } from 'react';
+import { useSyncExternalStore } from 'react';
 
 import { themeStorageKey } from '@/lib/theme';
 
@@ -11,29 +11,19 @@ function subscribe(onChange: () => void) {
   return () => window.removeEventListener(themeChange, onChange);
 }
 
-function isLight() {
-  try {
-    const stored = localStorage.getItem(themeStorageKey);
-    if (stored === 'light' || stored === 'dark') return stored === 'light';
-  } catch {
-    // Fall back to the current page when storage is unavailable.
-  }
-  return document.documentElement.dataset.theme === 'light';
+function isDark() {
+  return document.documentElement.dataset.theme === 'dark';
 }
 
-function isLightOnServer() {
+function isDarkOnServer() {
   return false;
 }
 
 export function ThemeToggle({ label }: { label: string }) {
-  const light = useSyncExternalStore(subscribe, isLight, isLightOnServer);
-
-  useEffect(() => {
-    document.documentElement.dataset.theme = isLight() ? 'light' : 'dark';
-  }, [light]);
+  const dark = useSyncExternalStore(subscribe, isDark, isDarkOnServer);
 
   function toggleTheme() {
-    const theme = light ? 'dark' : 'light';
+    const theme = isDark() ? 'light' : 'dark';
     document.documentElement.dataset.theme = theme;
     try {
       localStorage.setItem(themeStorageKey, theme);
@@ -47,10 +37,23 @@ export function ThemeToggle({ label }: { label: string }) {
     <button
       type="button"
       className="control theme-toggle"
-      aria-pressed={light}
+      aria-label={label}
+      aria-pressed={dark}
       onClick={toggleTheme}
     >
-      {label}
+      <svg
+        width="17"
+        height="17"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M20.5 15.2A9 9 0 0 1 8.8 3.5a9 9 0 1 0 11.7 11.7Z" />
+      </svg>
     </button>
   );
 }
