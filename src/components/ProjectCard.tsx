@@ -13,7 +13,7 @@ export function ProjectCard({
   labels: ProjectCardLabels;
 }) {
   return (
-    <PressableCard className="project-card">
+    <PressableCard className="project-card" id={`project-${project.id}`}>
       <MediaBlock
         asset={project.thumbnail}
         category={project.category}

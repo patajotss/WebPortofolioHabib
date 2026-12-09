@@ -37,14 +37,17 @@ export function ScrollSection({ children }: { children: ReactNode }) {
 export function PressableCard({
   children,
   className,
+  id,
 }: {
   children: ReactNode;
   className: string;
+  id: string;
 }) {
   const reduced = useReducedMotion();
 
   return (
     <m.article
+      id={id}
       className={className}
       whileHover={reduced === false ? { y: -3 } : undefined}
       transition={{ duration: 0.16, ease: 'easeOut' }}

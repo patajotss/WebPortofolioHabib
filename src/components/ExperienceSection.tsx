@@ -1,16 +1,12 @@
 import { getTranslations } from 'next-intl/server';
 
-import { ScrollSection } from '@/components/MotionPrimitives';
+import { site } from '@content/site';
+
 import { Timeline } from '@/components/Timeline';
 import { TrackedLink } from '@/components/TrackedLink';
-import { readPageLocale, type LocalePageProps } from '@/i18n/page-locale';
+import type { Locale } from '@/i18n/routing';
 import { getJourney } from '@/lib/profile-content';
-import { pageMetadata } from '@/lib/seo';
-
-export const generateMetadata = pageMetadata('resume');
-
-export default async function ResumePage({ params }: LocalePageProps) {
-  const locale = await readPageLocale(params);
+export async function ExperienceSection({ locale }: { locale: Locale }) {
   const [t, journey] = await Promise.all([
     getTranslations({ locale }),
     getJourney(locale),
@@ -19,24 +15,29 @@ export default async function ResumePage({ params }: LocalePageProps) {
     {
       locale: 'en',
       title: t('resume.downloadEn'),
-      file: 'muhammad-habib-cv-en.pdf',
+      file: site.cv.en,
     },
     {
       locale: 'id',
       title: t('resume.downloadId'),
-      file: 'cv-habib-id-placeholder.pdf',
+      file: site.cv.id,
     },
   ] as const;
   const orderedDownloads =
     locale === 'en' ? downloads : [downloads[1], downloads[0]];
 
   return (
-    <div className="frame interior-stack">
-      <div className="page-heading">
-        <h1>{t('navigation.resume')}</h1>
-      </div>
+    <section
+      id="experience"
+      className="portfolio-section section-stack"
+      aria-labelledby="experience-title"
+    >
+      <h2 id="experience-title" className="portfolio-heading">
+        {t('navigation.experience')}
+      </h2>
+      <Timeline {...journey} />
       <section className="download-panel" aria-labelledby="download-heading">
-        <h2 id="download-heading">{t('resume.downloads')}</h2>
+        <h3 id="download-heading">{t('resume.downloads')}</h3>
         <p className="placeholder">{t('resume.placeholder')}</p>
         <ul className="actions">
           {orderedDownloads.map((item) => (
@@ -57,9 +58,6 @@ export default async function ResumePage({ params }: LocalePageProps) {
           ))}
         </ul>
       </section>
-      <ScrollSection>
-        <Timeline {...journey} />
-      </ScrollSection>
-    </div>
+    </section>
   );
 }

@@ -1,17 +1,23 @@
 import type { Locale } from '@/i18n/routing';
 
-export const siteRoutes = {
-  home: '/',
-  projects: '/projects',
-  about: '/about',
-  resume: '/resume',
-  contact: '/contact',
-} as const;
+export const portfolioSections = [
+  'introduction',
+  'about',
+  'experience',
+  'skills',
+  'projects',
+  'contact',
+] as const;
 
-export type SitePage = keyof typeof siteRoutes;
-export const sitePages = Object.keys(siteRoutes) as SitePage[];
+export type PortfolioSection = (typeof portfolioSections)[number];
 
-export function localizedPath(locale: Locale, page: SitePage) {
-  const suffix = siteRoutes[page];
-  return `/${locale}${suffix === '/' ? '' : suffix}`;
+export const previousPageSections = {
+  about: 'about',
+  resume: 'experience',
+  projects: 'projects',
+  contact: 'contact',
+} as const satisfies Record<string, PortfolioSection>;
+
+export function localizedPath(locale: Locale) {
+  return `/${locale}`;
 }

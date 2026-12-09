@@ -4,14 +4,9 @@ import { Suspense } from 'react';
 import { DashboardEmbed } from '@/components/DashboardEmbed';
 import { ScrollSection } from '@/components/MotionPrimitives';
 import { ProjectGrid, ProjectsExplorer } from '@/components/ProjectsExplorer';
-import { readPageLocale, type LocalePageProps } from '@/i18n/page-locale';
+import type { Locale } from '@/i18n/routing';
 import { getProjectContent } from '@/lib/project-content';
-import { pageMetadata } from '@/lib/seo';
-
-export const generateMetadata = pageMetadata('projects');
-
-export default async function ProjectsPage({ params }: LocalePageProps) {
-  const locale = await readPageLocale(params);
+export async function ProjectsSection({ locale }: { locale: Locale }) {
   const [t, projects] = await Promise.all([
     getTranslations({ locale }),
     getProjectContent(locale),
@@ -32,34 +27,35 @@ export default async function ProjectsPage({ params }: LocalePageProps) {
     });
 
   return (
-    <div className="frame interior-stack">
-      <section aria-labelledby="projects-title" className="section-stack">
-        <div className="page-heading">
-          <h1 id="projects-title">{t('navigation.projects')}</h1>
-          <p className="placeholder">{t('projects.confirm')}</p>
-        </div>
-        <Suspense
-          fallback={
-            <ProjectGrid projects={projects.cards} labels={projects.labels} />
-          }
-        >
-          <ProjectsExplorer
-            projects={projects.cards}
-            options={[...options]}
-            labels={{
-              filter: t('projects.filter'),
-              empty: t('projects.empty'),
-              cards: projects.labels,
-            }}
-            resultCounts={{
-              all: count('all'),
-              data: count('data'),
-              uiux: count('uiux'),
-              web: count('web'),
-            }}
-          />
-        </Suspense>
-      </section>
+    <section
+      id="projects"
+      aria-labelledby="projects-title"
+      className="portfolio-section section-stack"
+    >
+      <h2 id="projects-title" className="portfolio-heading">
+        {t('navigation.projects')}
+      </h2>
+      <Suspense
+        fallback={
+          <ProjectGrid projects={projects.cards} labels={projects.labels} />
+        }
+      >
+        <ProjectsExplorer
+          projects={projects.cards}
+          options={[...options]}
+          labels={{
+            filter: t('projects.filter'),
+            empty: t('projects.empty'),
+            cards: projects.labels,
+          }}
+          resultCounts={{
+            all: count('all'),
+            data: count('data'),
+            uiux: count('uiux'),
+            web: count('web'),
+          }}
+        />
+      </Suspense>
       <ScrollSection>
         <DashboardEmbed
           sources={projects.dashboards}
@@ -72,6 +68,6 @@ export default async function ProjectsPage({ params }: LocalePageProps) {
           }}
         />
       </ScrollSection>
-    </div>
+    </section>
   );
 }

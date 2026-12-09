@@ -10,7 +10,6 @@ import type {
   ProjectCategory,
 } from '@/lib/projects';
 
-import { ChoiceGroup } from './ChoiceGroup';
 import { ProjectCard } from './ProjectCard';
 
 type CategoryFilter = 'all' | ProjectCategory;
@@ -37,18 +36,29 @@ export function ProjectsExplorer({
   return (
     <>
       <div className="filter-bar">
-        <ChoiceGroup
-          label={labels.filter}
-          options={options}
-          selected={category}
-          onSelect={(category) => {
-            const url = new URL(window.location.href);
-            if (category === 'all') url.searchParams.delete('category');
-            else url.searchParams.set('category', category);
-            window.history.replaceState(null, '', url);
-            trackEvent({ name: 'filter_used', properties: { category } });
-          }}
-        />
+        <label className="project-filter">
+          <span className="sr-only">{labels.filter}</span>
+          <select
+            value={category}
+            onChange={(event) => {
+              const category =
+                options.find(
+                  (option) => option.value === event.currentTarget.value,
+                )?.value ?? 'all';
+              const url = new URL(window.location.href);
+              if (category === 'all') url.searchParams.delete('category');
+              else url.searchParams.set('category', category);
+              window.history.replaceState(null, '', url);
+              trackEvent({ name: 'filter_used', properties: { category } });
+            }}
+          >
+            {options.map((option) => (
+              <option key={option.value} value={option.value}>
+                {option.label}
+              </option>
+            ))}
+          </select>
+        </label>
         <p role="status" className="filter-count">
           {resultCounts[category]}
         </p>

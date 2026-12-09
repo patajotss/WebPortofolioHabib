@@ -6,7 +6,7 @@ import { trackEvent, type AnalyticsEvent } from '@/lib/analytics';
 
 type TrackedLinkProps = Pick<
   ComponentPropsWithoutRef<'a'>,
-  'children' | 'className' | 'download' | 'href' | 'hrefLang'
+  'aria-label' | 'children' | 'className' | 'download' | 'href' | 'hrefLang'
 > & { event: AnalyticsEvent };
 
 export function TrackedLink({ event, ...props }: TrackedLinkProps) {

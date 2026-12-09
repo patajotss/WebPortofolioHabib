@@ -32,14 +32,7 @@ export function MediaBlock({
           }
         />
       ) : (
-        <>
-          <span className="media-mark" aria-hidden="true">
-            <i />
-            <i />
-            <i />
-          </span>
-          <span className="media-caption">{placeholder}</span>
-        </>
+        <span className="media-caption">{placeholder}</span>
       )}
     </div>
   );

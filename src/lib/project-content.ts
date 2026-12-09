@@ -1,4 +1,5 @@
 import { getTranslations } from 'next-intl/server';
+import { cache } from 'react';
 
 import catalog from '@content/projects.json';
 
@@ -51,7 +52,7 @@ const messages = { id: idMessages, en: enMessages } satisfies Record<
   typeof idMessages
 >;
 
-export async function getProjectContent(locale: Locale) {
+export const getProjectContent = cache(async (locale: Locale) => {
   const t = await getTranslations({ locale });
   const entries: Record<string, EntryCopy> = messages[locale].projects.entry;
   const technologies: Record<string, string> = messages[locale].skills.items;
@@ -91,29 +92,15 @@ export async function getProjectContent(locale: Locale) {
             : null,
       };
 
-      return { card, featured: project.featured, dashboard: project.dashboard };
+      return { card, dashboard: project.dashboard };
     }),
   );
-
-  const featured = cards
-    .filter((entry) => entry.featured)
-    .map(({ card }) => card);
-  const leads = projectCategories.flatMap((category) => {
-    const matches = featured.filter((card) => card.category === category);
-    const lead =
-      matches.find((card) => card.thumbnail && card.links.length) ?? matches[0];
-    return lead ? [lead] : [];
-  });
 
   return {
     labels,
     cards: cards.map(({ card }) => card),
-    featured: [
-      ...leads,
-      ...featured.filter((card) => !leads.includes(card)),
-    ].slice(0, 4),
     dashboards: cards.flatMap(({ dashboard }) =>
       dashboard ? [dashboard] : [],
     ),
   };
-}
+});

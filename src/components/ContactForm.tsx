@@ -120,7 +120,7 @@ export function ContactForm({
 
   return (
     <section className="contact-panel" aria-labelledby="contact-form-title">
-      <h2 id="contact-form-title">{labels.title}</h2>
+      <h3 id="contact-form-title">{labels.title}</h3>
       <p id="contact-required" className="placeholder">
         {labels.required}
       </p>

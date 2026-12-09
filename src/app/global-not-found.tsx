@@ -32,7 +32,7 @@ export default async function GlobalNotFound() {
               {t('home')}
             </Link>
             <Link
-              href="/projects"
+              href="/#projects"
               className="action action-secondary"
               locale={locale}
             >

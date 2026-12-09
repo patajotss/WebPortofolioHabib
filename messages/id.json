@@ -6,6 +6,18 @@
   },
   "navigation": {
     "label": "Navigasi utama",
+    "mobile": "Navigasi cepat",
+    "brand": "Portofolio",
+    "overview": "Ikhtisar",
+    "introduction": "Pengantar",
+    "experience": "Pengalaman",
+    "work": "Riwayat",
+    "skills": "Keahlian & Sertifikasi",
+    "skillsShort": "Keahlian",
+    "search": "Cari",
+    "emptySearch": "Tidak ada bagian atau proyek yang cocok.",
+    "toggle": "Buka atau tutup sidebar navigasi",
+    "shortcuts": "Tautan profil",
     "cv": "CV",
     "skip": "Lewati ke konten",
     "home": "Beranda",
@@ -116,7 +128,8 @@
     }
   },
   "footer": {
-    "socials": "Profil sosial"
+    "socials": "Profil sosial",
+    "backToTop": "Kembali ke atas"
   },
   "notFound": {
     "code": "404",

@@ -62,7 +62,7 @@ export function DashboardEmbed({
 
   return (
     <section className="dashboard-panel" aria-labelledby="dashboard-heading">
-      <h2 id="dashboard-heading">{labels.title}</h2>
+      <h3 id="dashboard-heading">{labels.title}</h3>
       {approved?.embed && (
         <iframe
           className="dashboard-frame"

@@ -4,7 +4,7 @@ import type { Locale } from '@/i18n/routing';
 
 import type { ProjectCategory } from './projects';
 
-type LinkSource = 'contact' | 'footer';
+type LinkSource = 'contact' | 'footer' | 'header' | 'hero';
 
 type EventProperties = {
   contact_form_submit: { language: Locale };
@@ -15,7 +15,6 @@ type EventProperties = {
   project_card_click: { project: string };
   filter_used: { category: ProjectCategory | 'all' };
   language_switch: { from: Locale; to: Locale };
-  role_lens_select: { role: ProjectCategory };
 };
 
 export type AnalyticsEvent = {

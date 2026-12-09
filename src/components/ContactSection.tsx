@@ -3,23 +3,25 @@ import { getTranslations } from 'next-intl/server';
 
 import { ContactChannels } from '@/components/ContactChannels';
 import { ContactForm } from '@/components/ContactForm';
-import { readPageLocale, type LocalePageProps } from '@/i18n/page-locale';
+import type { Locale } from '@/i18n/routing';
 import { getContactConfig } from '@/lib/contact-server';
-import { pageMetadata } from '@/lib/seo';
-
-export const generateMetadata = pageMetadata('contact');
-
-export default async function ContactPage({ params }: LocalePageProps) {
-  const locale = await readPageLocale(params);
+export async function ContactSection({ locale }: { locale: Locale }) {
   await connection();
   const t = await getTranslations({ locale });
 
   return (
-    <div className="frame interior-stack">
-      <div className="page-heading">
-        <h1>{t('navigation.contact')}</h1>
-      </div>
-      <div className="contact-grid">
+    <section
+      id="contact"
+      className="portfolio-section section-stack"
+      aria-labelledby="contact-title"
+    >
+      <h2 id="contact-title" className="portfolio-heading">
+        {t('navigation.contact')}
+      </h2>
+      <ContactChannels locale={locale} source="contact" />
+      <p className="placeholder">{t('contact.responseTodo')}</p>
+      <details className="contact-disclosure">
+        <summary>{t('contact.formTitle')}</summary>
         <ContactForm
           locale={locale}
           available={getContactConfig() !== null}
@@ -49,15 +51,7 @@ export default async function ContactPage({ params }: LocalePageProps) {
             },
           }}
         />
-        <section
-          aria-labelledby="direct-contact-title"
-          className="contact-panel direct-contact"
-        >
-          <h2 id="direct-contact-title">{t('contact.channels')}</h2>
-          <ContactChannels locale={locale} source="contact" />
-          <p className="placeholder">{t('contact.responseTodo')}</p>
-        </section>
-      </div>
-    </div>
+      </details>
+    </section>
   );
 }

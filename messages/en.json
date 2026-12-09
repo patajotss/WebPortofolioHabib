@@ -6,6 +6,18 @@
   },
   "navigation": {
     "label": "Main navigation",
+    "mobile": "Quick navigation",
+    "brand": "Portfolio",
+    "overview": "Overview",
+    "introduction": "Introduction",
+    "experience": "Experience",
+    "work": "Work",
+    "skills": "Skills & Certifications",
+    "skillsShort": "Skills",
+    "search": "Search",
+    "emptySearch": "No sections or projects match your search.",
+    "toggle": "Toggle navigation sidebar",
+    "shortcuts": "Profile links",
     "cv": "CV",
     "skip": "Skip to content",
     "home": "Home",
@@ -116,7 +128,8 @@
     }
   },
   "footer": {
-    "socials": "Social profiles"
+    "socials": "Social profiles",
+    "backToTop": "Back to top"
   },
   "notFound": {
     "code": "404",

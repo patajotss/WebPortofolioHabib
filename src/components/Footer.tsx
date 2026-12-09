@@ -10,13 +10,12 @@ export async function Footer({ locale }: { locale: Locale }) {
 
   return (
     <footer className="site-footer">
-      <div className="frame footer-inner">
-        <span className="footer-name">{t('site.name')}</span>
+      <div className="footer-inner">
         <nav aria-label={t('footer.socials')}>
           <ContactChannels locale={locale} source="footer" />
         </nav>
-        <Link href="/contact" className="action action-secondary">
-          {t('home.contact')}
+        <Link href="/#introduction" className="text-action">
+          {t('footer.backToTop')} <span aria-hidden="true">↑</span>
         </Link>
       </div>
     </footer>

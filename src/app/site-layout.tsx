@@ -1,5 +1,6 @@
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
+import 'glisse/styles.css';
 import Script from 'next/script';
 import { NextIntlClientProvider } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
@@ -10,9 +11,11 @@ import { site } from '@content/site';
 import { Footer } from '@/components/Footer';
 import { PageMotion } from '@/components/MotionPrimitives';
 import { Navbar } from '@/components/Navbar';
+import { QuickLinks } from '@/components/QuickLinks';
 import { routing, type Locale } from '@/i18n/routing';
 import { getSeoSite } from '@/lib/seo';
-import { localizedPath, sitePages } from '@/lib/site-routes';
+import { getProjectContent } from '@/lib/project-content';
+import { localizedPath, portfolioSections } from '@/lib/site-routes';
 import { appearanceScript } from '@/lib/theme';
 
 import { fontVariables } from './fonts';
@@ -25,16 +28,26 @@ export async function SiteLayout({
   locale: Locale;
   children: ReactNode;
 }) {
-  const t = await getTranslations({ locale });
+  const [t, projects] = await Promise.all([
+    getTranslations({ locale }),
+    getProjectContent(locale),
+  ]);
 
-  const items = sitePages.map((page) => ({
-    page,
-    label: t(`navigation.${page}`),
+  const items = portfolioSections.map((id) => ({
+    id,
+    label: t(`navigation.${id}`),
+    dockLabel:
+      id === 'introduction'
+        ? t('navigation.home')
+        : id === 'experience'
+          ? t('navigation.work')
+          : id === 'skills'
+            ? t('navigation.skillsShort')
+            : undefined,
   }));
   const { canonicalOrigin } = getSeoSite();
   const profileUrl = canonicalOrigin
-    ? new URL(localizedPath(routing.defaultLocale, 'home'), canonicalOrigin)
-        .href
+    ? new URL(localizedPath(routing.defaultLocale), canonicalOrigin).href
     : undefined;
   const person = {
     '@context': 'https://schema.org',
@@ -66,15 +79,20 @@ export async function SiteLayout({
             <Navbar
               items={items}
               locale={locale}
-              nickname={t('site.nickname')}
+              projects={projects.cards.map(({ id, title }) => ({ id, title }))}
+              quickLinks={<QuickLinks locale={locale} source="header" />}
               languageNames={{ id: t('language.id'), en: t('language.en') }}
               labels={{
-                home: t('navigation.home'),
+                brand: t('navigation.brand'),
                 navigation: t('navigation.label'),
+                mobileNavigation: t('navigation.mobile'),
+                overview: t('navigation.overview'),
+                projects: t('navigation.projects'),
+                search: t('navigation.search'),
+                emptySearch: t('navigation.emptySearch'),
+                toggle: t('navigation.toggle'),
                 language: t('language.label'),
                 theme: t('theme.dark'),
-                resume: t('navigation.resume'),
-                cv: t('navigation.cv'),
               }}
             />
             <main id="main-content" tabIndex={-1} className="site-main">

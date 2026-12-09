@@ -1,4 +1,8 @@
 export const site = {
+  cv: {
+    en: 'muhammad-habib-cv-en.pdf',
+    id: 'cv-habib-id-placeholder.pdf',
+  },
   quoteSource:
     'https://en.wikisource.org/wiki/The_Works_of_Francis_Bacon/Volume_1/Meditationes_Sacrae#OF_HERESIES.',
   socials: [

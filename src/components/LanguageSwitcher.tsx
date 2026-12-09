@@ -1,8 +1,21 @@
 'use client';
 
+import { useSyncExternalStore } from 'react';
+
 import { Link, usePathname } from '@/i18n/navigation';
 import { routing, type Locale } from '@/i18n/routing';
 import { trackEvent } from '@/lib/analytics';
+
+function subscribeToHash(onChange: () => void) {
+  window.addEventListener('hashchange', onChange);
+  return () => window.removeEventListener('hashchange', onChange);
+}
+
+function getHash() {
+  return window.location.hash;
+}
+
+const emptyHash = () => '';
 
 export function LanguageSwitcher({
   current,
@@ -14,6 +27,7 @@ export function LanguageSwitcher({
   names: Record<Locale, string>;
 }) {
   const pathname = usePathname();
+  const hash = useSyncExternalStore(subscribeToHash, getHash, emptyHash);
 
   return (
     <nav aria-label={label} className="language-switcher">
@@ -32,7 +46,7 @@ export function LanguageSwitcher({
           <Link
             key={locale}
             className="control"
-            href={pathname}
+            href={`${pathname}${hash}`}
             locale={locale}
             hrefLang={locale}
             lang={locale}
