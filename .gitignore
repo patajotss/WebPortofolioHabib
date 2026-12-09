@@ -5,6 +5,11 @@
 *.tsbuildinfo
 /next-env.d.ts
 npm-debug.log*
+*.log
 .env*
+!.env.example
 !.env.local.example
 /.vercel/
+/_reference/
+Thumbs.db
+desktop.ini

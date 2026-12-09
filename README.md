@@ -7,7 +7,7 @@ npm ci
 npm run dev
 ```
 
-Buka [http://localhost:3000/en](http://localhost:3000/en) atau [http://localhost:3000/id](http://localhost:3000/id). Pengunjung baru membuka versi Inggris. Pilihan bahasa berikutnya disimpan di browser. Tambahkan `/about`, `/projects`, `/resume`, atau `/contact` setelah prefiks bahasa. Gunakan `/id/404` atau `/en/404` untuk meninjau halaman 404.
+Buka [http://localhost:3000/en](http://localhost:3000/en) atau [http://localhost:3000/id](http://localhost:3000/id). Setiap bahasa memiliki satu halaman. Sidebar dan dock menavigasi bagian pada halaman itu, misalnya `/en#projects`. URL halaman lama dialihkan ke bagian yang sesuai. Gunakan `/id/404` atau `/en/404` untuk meninjau halaman 404.
 
 ## Verifikasi dan build
 
@@ -23,9 +23,9 @@ Gunakan `npm run format` untuk memformat kode. Versi paket dipatok di lockfile.
 
 ## Warna dan font
 
-Tema putih dengan aksen kobalt tampil pada kunjungan pertama. Tombol tema gelap menyimpan preferensi di browser. Saat menjalankan `npm run dev`, buka ulang halaman dengan `?accent=amber` atau `?accent=blue` untuk membandingkan preset.
+Tema putih dengan aksen biru tampil pada kunjungan pertama. Tombol tema gelap menyimpan preferensi di browser. Saat menjalankan `npm run dev`, buka ulang halaman dengan `?accent=amber` atau `?accent=blue` untuk membandingkan preset.
 
-Bricolage Grotesque memberi karakter pada judul, Inter menjaga keterbacaan isi dalam dua bahasa, dan IBM Plex Mono membedakan label teknis. Ketiganya dimuat dari paket lokal melalui `next/font`.
+Geist dan Geist Mono dimuat dari paket lokal melalui `next/font`. Komponen kaca memakai Glisse. [Repo Rafie](https://github.com/aheifartp/web-porto) menjadi rujukan tampilan yang digunakan dengan izin.
 
 ## Konten dan environment
 
@@ -33,7 +33,7 @@ Bricolage Grotesque memberi karakter pada judul, Inter menjaga keterbacaan isi d
 - Edit tautan sosial, foto, dan sumber tagline di `content/site.ts`. Daftar skill dan urutan timeline ada di `content/profile.ts`.
 - Tambahkan proyek ke kelompok `data`, `uiux`, atau `web` di `content/projects.json`. Gunakan `id` yang sama sebagai kunci di `projects.entry` pada kedua file pesan. Entri pesan memuat `title`, `role`, `summary`, dan `thumbnailAlt`. `tags` merujuk ke kunci di `skills.items`. Untuk thumbnail dan foto, letakkan gambar yang disetujui di `public/` dan gunakan path lokal seperti `/projects/foto.webp`.
 - Dashboard menerima provider `looker`, `tableau`, atau `powerbi` dalam data proyek. Isi `embedUrl` dengan URL embed resmi dan `publicUrl` dengan tautan yang boleh dipublikasikan. Pratinjau memakai iframe terbatas dan menyediakan tautan langsung bila ada.
-- `public/cv/muhammad-habib-cv-en.pdf` adalah salinan publik CV Inggris. Gunakan `public/cv/cv-habib-id-placeholder.pdf` sebagai placeholder sampai CV ID siap, lalu perbarui nama berkas dan label di halaman Resume.
+- `public/cv/muhammad-habib-cv-en.pdf` adalah salinan publik CV Inggris. Gunakan `public/cv/cv-habib-id-placeholder.pdf` sebagai placeholder sampai CV ID siap, lalu perbarui nama berkas di `content/site.ts` dan label di file pesan.
 
 ## Kontak, analytics, dan SEO
 

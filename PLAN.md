@@ -2,6 +2,12 @@
 
 ## Iterasi PRD v2
 
+### Keputusan Habib untuk iterasi satu halaman
+
+Habib mengizinkan penggunaan desain Rafie dan meminta satu halaman per bahasa tanpa tab showcase. `/en` dan `/id` memuat Introduction, About, Experience, Skills, Projects, dan Contact. Sidebar dan dock memakai tautan bagian. URL lama dialihkan, filter proyek memakai pilihan tunggal, dan CV dapat diunduh dari toolbar atau Experience.
+
+Perubahan ini memperbarui lingkup multi-halaman dan pemilih peran pada PRD v2. Katalog, CV, email, dan materi yang belum disetujui mengikuti aturan publikasi semula. Lacak interaksi yang tersedia, termasuk klik proyek, filter, CV, pergantian bahasa, dan kontak.
+
 [PRD v2](<PRD v2 — Website Portofolio Pribadi Habib.md>) mengarahkan iterasi pada repo yang sudah ada. Urutan awal mengutamakan rekruter magang dan posisi awal karier, dengan ruang setara bagi tiga peran.
 
 | Tugas | Kriteria penerimaan |
